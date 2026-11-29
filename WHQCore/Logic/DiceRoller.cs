@@ -14,13 +14,14 @@ public static class DiceRoller
         return RollD6() + RollD6();
     }
 
-    public static string RollD66()
+    public static int RollD66Int()
     {
         var tens = _random.Next(1, 7);
         var ones = _random.Next(1, 7);
-        return $"{tens}{ones}";
+
+        return (tens * 10) + ones;
     }
-    
+
     public static DiceRollResult RollD6WithRerollIfOne(out int first, out int reroll)
     {
         first = RollD6();

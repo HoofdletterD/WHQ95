@@ -16,7 +16,7 @@ public class DungeonDeckGenerator
             "Firechasm" => ObjectiveRoomType.FireChasm,
             "Idol Chamber" => ObjectiveRoomType.IdolChamber,
             "Tomb Chamber" => ObjectiveRoomType.TombChamber,
-            "Fighting Put" => ObjectiveRoomType.FightingPit,
+            "Fighting Pit" => ObjectiveRoomType.FightingPit,
 
             _ => throw new InvalidOperationException(
                 $"Unknown objective room: {roomName}")

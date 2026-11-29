@@ -5,10 +5,26 @@ namespace WHQCore.Helpers;
 
 public static class MonsterProfileHelper
 {
+    private static readonly List<MonsterProfile> AllProfiles =
+    [
+        .. CoreMonsterProfiles.Profiles,
+
+        .. BeastmenMonsterProfiles.Profiles,
+        .. ChaosMonsterProfiles.Profiles,
+        .. ChaosDwarfsMonsterProfiles.Profiles,
+        .. DarkElvesMonsterProfiles.Profiles,
+        .. GreenskinsMonsterProfiles.Profiles,
+        .. SkavenMonsterProfiles.Profiles,
+        .. VampireCountsMonsterProfiles.Profiles,
+        .. NeutralMonsterProfiles.Profiles,
+        .. DaemonsOfChaosMonsterProfiles.Profiles,
+        .. TombKingsMonsterProfiles.Profiles
+    ];
+
     public static MonsterProfile GetById(string id)
     {
-        var profile = CoreMonsterProfiles.Profiles
-            .FirstOrDefault(p => p.Id == id);
+        var profile =
+            AllProfiles.FirstOrDefault(p => p.Id == id);
 
         if (profile is null)
         {
@@ -21,12 +37,11 @@ public static class MonsterProfileHelper
 
     public static bool Exists(string id)
     {
-        return CoreMonsterProfiles.Profiles
-            .Any(p => p.Id == id);
+        return AllProfiles.Any(p => p.Id == id);
     }
 
     public static IReadOnlyList<MonsterProfile> GetAll()
     {
-        return CoreMonsterProfiles.Profiles;
+        return AllProfiles;
     }
 }
