@@ -124,7 +124,7 @@ public static class DwarfWarriorSkillsLibrary
         imagePath: "images/skills/Trademaster.png"
     );
 
-    public static Skill GetSkillByValue(string value)
+    public static Skill? GetSkillByValue(string value)
     {
         var allSkills = new List<Skill>
         {

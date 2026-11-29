@@ -17,21 +17,19 @@ public static class HeroSaveManager
 
         var filePath = Path.Combine(SaveFolder, $"{hero.Character.Name}.json");
         File.WriteAllText(filePath, json);
-
-        Console.WriteLine($"Hero saved to {filePath}");
     }
 
-    public static IHero LoadHero(string heroName)
+    public static IHero? LoadHero(string heroName)
     {
         var filePath = Path.Combine(SaveFolder, $"{heroName}.json");
         if (!File.Exists(filePath))
         {
-            Console.WriteLine("Save file not found.");
             return null;
         }
 
         var json = File.ReadAllText(filePath);
-        var data = JsonSerializer.Deserialize<HeroSaveData>(json);
+        var data = JsonSerializer.Deserialize<HeroSaveData>(json)
+            ?? throw new InvalidOperationException($"Save file '{filePath}' is empty or could not be parsed.");
 
         return HeroSaveMapper.FromSaveData(data);
     }

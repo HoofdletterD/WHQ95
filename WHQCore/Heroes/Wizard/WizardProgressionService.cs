@@ -1,4 +1,5 @@
-﻿using WHQCore.Helpers;
+﻿using System.Diagnostics.CodeAnalysis;
+using WHQCore.Helpers;
 using WHQCore.Heroes.Wizard.Spells;
 using WHQCore.Logic;
 using WHQCore.Models;
@@ -7,17 +8,17 @@ namespace WHQCore.Heroes.Wizard;
 
 public class WizardProgressionService : BaseHeroProgressionService
 {
-    protected override Skill GetSkillByRoll(string roll)
+    protected override Skill? GetSkillByRoll(string roll)
     {
         return null;
     }
 
-    protected override Spell GetSpellByRoll(string roll)
+    protected override Spell? GetSpellByRoll(string roll)
     {
         return SpellLibrary.GetSpellByValue(roll);
     }
 
-    protected override bool TryGetProgression(int level, out ILevelProgression progression)
+    protected override bool TryGetProgression(int level, [NotNullWhen(true)] out ILevelProgression? progression)
     {
         return WizardLevelProgressionTable.Progression.TryGetValue(level, out progression);
     }

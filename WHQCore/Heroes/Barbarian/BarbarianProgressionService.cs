@@ -1,21 +1,17 @@
-﻿using WHQCore.Helpers;
+﻿using System.Diagnostics.CodeAnalysis;
+using WHQCore.Helpers;
 using WHQCore.Models;
 
 namespace WHQCore.Heroes.Barbarian;
 
 public class BarbarianProgressionService : BaseHeroProgressionService
 {
-    protected override Skill GetSkillByRoll(string roll)
+    protected override Skill? GetSkillByRoll(string roll)
     {
         return BarbarianSkillsLibrary.GetSkillByValue(roll);
     }
 
-    protected override Spell GetSpellByRoll(string roll)
-    {
-        throw new NotImplementedException();
-    }
-
-    protected override bool TryGetProgression(int level, out ILevelProgression progression)
+    protected override bool TryGetProgression(int level, [NotNullWhen(true)] out ILevelProgression? progression)
     {
         return BarbarianProgressionTable.Progression.TryGetValue(level, out progression);
     }

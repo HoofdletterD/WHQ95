@@ -1,4 +1,5 @@
-﻿using WHQCore.Logic;
+﻿using System.Diagnostics.CodeAnalysis;
+using WHQCore.Logic;
 using WHQCore.Models;
 
 namespace WHQCore.Helpers;
@@ -59,12 +60,19 @@ public abstract class BaseHeroProgressionService : IHeroProgression
     }
 
 
-    protected abstract Skill GetSkillByRoll(string roll);
-    protected abstract Spell GetSpellByRoll(string roll);
+    protected abstract Skill? GetSkillByRoll(string roll);
+
+    // Only spellcasting heroes (currently the Wizard) support learning spells by roll;
+    // other hero types never call this, so a single shared default avoids repeating
+    // identical "not supported" overrides on every non-caster hero.
+    protected virtual Spell? GetSpellByRoll(string roll)
+    {
+        throw new NotSupportedException($"{GetType().Name} does not support spell progression.");
+    }
 
     protected virtual void ApplyRandomSkill(Hero character)
     {
-        Skill newSkill = null;
+        Skill? newSkill = null;
         var existingValues = new HashSet<string>(character.Skills.Select(s => s.Value));
         var attempts = 0;
 
@@ -80,7 +88,6 @@ public abstract class BaseHeroProgressionService : IHeroProgression
         if (newSkill != null && !existingValues.Contains(newSkill.Value))
         {
             character.Skills.Add(newSkill);
-            Console.WriteLine($"New skill gained: {newSkill.Name}");
         }
     }
 
@@ -100,7 +107,7 @@ public abstract class BaseHeroProgressionService : IHeroProgression
             ApplyRandomSkill(character);
     }
 
-    protected abstract bool TryGetProgression(int level, out ILevelProgression progression);
+    protected abstract bool TryGetProgression(int level, [NotNullWhen(true)] out ILevelProgression? progression);
 
     protected virtual void ApplyWoundRoll(Hero character)
     {

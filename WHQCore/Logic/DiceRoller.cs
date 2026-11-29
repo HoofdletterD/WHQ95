@@ -1,4 +1,6 @@
-﻿namespace WHQCore.Logic;
+﻿using System.Text.RegularExpressions;
+
+namespace WHQCore.Logic;
 
 public static class DiceRoller
 {
@@ -155,24 +157,38 @@ public static class DiceRoller
         return $"{hundreds}{tens}{ones}";
     }
 
+    private static readonly Regex DiceExpressionPattern = new(
+        @"^(?<count>\d+)D(?<sides>\d+)(?<modifier>[+-]\d+)?$",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
     public static int? RollExpression(string expression)
     {
-        return expression switch
-        {
-            "n/a" => null,
-            "Special" => null,
-            "1" => 1,
-            "1D3" => RollDie(3),
-            "1D6" => RollD6(),
-            "2D6" => Roll2D6(),
-            "1D6+1" => RollD6() + 1,
-            "1D6+2" => RollD6() + 2,
-            "1D6+3" => RollD6() + 3,
-            "1D6+4" => RollD6() + 4,
-            "1D6+5" => RollD6() + 5,
-            "1D6+6" => RollD6() + 6,
-            _ => throw new ArgumentException($"Unsupported dice expression: {expression}. Add Expression to DiceRoller class.")
-        };
+        if (string.IsNullOrWhiteSpace(expression))
+            return null;
+
+        var trimmed = expression.Trim();
+
+        // "n/a", "-" and "Special" entries have no fixed/rollable quantity
+        // (e.g. redirect or unique narrative entries in the monster tables).
+        if (trimmed is "n/a" or "-" or "Special")
+            return null;
+
+        if (int.TryParse(trimmed, out var fixedValue))
+            return fixedValue;
+
+        var match = DiceExpressionPattern.Match(trimmed);
+        if (!match.Success)
+            throw new ArgumentException($"Unsupported dice expression: {expression}. Add support to DiceRoller class.");
+
+        var count = int.Parse(match.Groups["count"].Value);
+        var sides = int.Parse(match.Groups["sides"].Value);
+        var modifier = match.Groups["modifier"].Success ? int.Parse(match.Groups["modifier"].Value) : 0;
+
+        var total = 0;
+        for (var i = 0; i < count; i++)
+            total += RollDie(sides);
+
+        return total + modifier;
     }
 }
 

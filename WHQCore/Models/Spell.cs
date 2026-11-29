@@ -25,4 +25,6 @@ public class Spell(
     public string SpellTarget { get; } = spellTarget;
 
     public string Duration { get; } = duration;
+
+    public string ImagePath { get; } = imagePath;
 }

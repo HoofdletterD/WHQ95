@@ -23,14 +23,14 @@ public static class HeroSaveMapper
             StartingWounds = c.StartingWounds,
             Movement = c.Movement,
             WeaponSkill = c.WeaponSkill,
-            BallisticSkill = c.BallisticSkill,
+            BallisticSkill = c.BallisticSkill ?? string.Empty,
             Strength = c.Strength,
             Toughness = c.Toughness,
             Initiative = c.Initiative,
             Attacks = c.Attacks,
             Luck = c.Luck,
             Willpower = c.Willpower,
-            EscapePinning = c.EscapePinning,
+            EscapePinning = c.EscapePinning ?? string.Empty,
 
             Skills = c.Skills.Select(s => new SkillSaveData { Name = s.Name, Value = s.Value }).ToList(),
             Spells = c.Spells.Select(s => s.SpellName).ToList(),
@@ -54,7 +54,7 @@ public static class HeroSaveMapper
 
             EquippedItems = c.EquippedItems
                          .Where(kv => kv.Value != null)
-                         .ToDictionary(kv => kv.Key, kv => kv.Value.Name),
+                         .ToDictionary(kv => kv.Key, kv => kv.Value!.Name),
 
             SpecialRules = c.SpecialRules.Select(r => r.Name).ToList(),
             

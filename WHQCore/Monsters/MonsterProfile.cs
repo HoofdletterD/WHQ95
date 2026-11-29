@@ -10,7 +10,7 @@ public sealed class MonsterProfile
     public int Wounds { get; init; }
     public int Move { get; init; }
     public int WeaponSkill { get; init; }
-    public string BallisticSkill { get; init; }
+    public required string BallisticSkill { get; init; }
     public int Strength { get; init; }
     public int Toughness { get; init; }
     public int Initiative { get; init; }

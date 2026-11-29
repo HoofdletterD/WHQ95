@@ -150,7 +150,7 @@ public class SpellSelectionHelper
         return results;
     }
 
-    public static Spell GetSpellByName(string name)
+    public static Spell? GetSpellByName(string name)
     {
         return AllSpells().FirstOrDefault(s =>
             s.SpellName.Equals(name, StringComparison.OrdinalIgnoreCase));

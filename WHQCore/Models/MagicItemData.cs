@@ -62,16 +62,16 @@ public class MagicItemData : IInventoryItem
             [inventorySlot], statModifiers)
     { }
 
-    public string Name { get; set; }
-    public string Flavor { get; set; }
-    public string Rules { get; set; }
-    public string TreasureTableDiceResult { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string Flavor { get; set; } = string.Empty;
+    public string Rules { get; set; } = string.Empty;
+    public string TreasureTableDiceResult { get; set; } = string.Empty;
     public HashSet<RuleUsage> RuleUsages { get; set; }
     public HashSet<HeroCode> Warriors { get; set; }
     public HashSet<TreasureType> TreasureType { get; set; }
     public HashSet<MagicItemType> MagicItemType { get; set; }
     public int CostSell { get; set; }
-    public string ImagePath { get; set; }
+    public string ImagePath { get; set; } = string.Empty;
     public Dictionary<string, int> StatModifiers { get; set; }
 
     // Inventory slots that this magic item occupies

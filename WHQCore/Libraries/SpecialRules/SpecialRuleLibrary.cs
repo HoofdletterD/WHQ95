@@ -51,11 +51,11 @@ public static class SpecialRuleLibrary
 
         foreach (var prop in props)
         {
-            if (prop.PropertyType == typeof(SpecialRule))
+            if (prop.PropertyType == typeof(SpecialRule) &&
+                prop.GetValue(null) is SpecialRule item &&
+                item.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
             {
-                var item = (SpecialRule)prop.GetValue(null);
-                if (item.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
-                    return item;
+                return item;
             }
         }
         return null;

@@ -124,7 +124,7 @@ public class ElfWarriorSkillsLibrary
         imagePath: "images/skills/_icon.png"
     );
 
-    public static Skill GetSkillByValue(string value)
+    public static Skill? GetSkillByValue(string value)
     {
         var allSkills = new List<Skill>
         {
