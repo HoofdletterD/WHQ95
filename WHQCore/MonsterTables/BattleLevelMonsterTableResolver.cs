@@ -19,6 +19,13 @@ public static class BattleLevelMonsterTableResolver
             .ToList();
     }
 
+    public static IReadOnlyList<MonsterTableEntry> GetAllEntries()
+    {
+        return Enumerable.Range(1, 10)
+            .SelectMany(GetEntriesForLevel)
+            .ToList();
+    }
+
     private static IReadOnlyList<MonsterTableEntry> GetEntriesForLevel(int battleLevel)
     {
         return battleLevel switch
