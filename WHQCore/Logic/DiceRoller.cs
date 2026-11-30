@@ -190,5 +190,34 @@ public static class DiceRoller
 
         return total + modifier;
     }
+
+    /// <summary>
+    /// Returns the highest value a quantity expression (e.g. "2D6", "1D3+1", "12")
+    /// can ever produce, without rolling. Returns null for non-numeric entries
+    /// such as "Special" that have no fixed maximum.
+    /// </summary>
+    public static int? GetMaxValue(string expression)
+    {
+        if (string.IsNullOrWhiteSpace(expression))
+            return null;
+
+        var trimmed = expression.Trim();
+
+        if (trimmed is "n/a" or "-" or "Special")
+            return null;
+
+        if (int.TryParse(trimmed, out var fixedValue))
+            return fixedValue;
+
+        var match = DiceExpressionPattern.Match(trimmed);
+        if (!match.Success)
+            return null;
+
+        var count = int.Parse(match.Groups["count"].Value);
+        var sides = int.Parse(match.Groups["sides"].Value);
+        var modifier = match.Groups["modifier"].Success ? int.Parse(match.Groups["modifier"].Value) : 0;
+
+        return (count * sides) + modifier;
+    }
 }
 
