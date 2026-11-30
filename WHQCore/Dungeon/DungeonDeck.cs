@@ -16,4 +16,7 @@ public class DungeonDeck
     public int CurrentCardIndex { get; set; }
 
     public List<DungeonCard> RevealedCards { get; set; } = [];
+
+    public List<DungeonDeckEntry> Entries { get; init; } = [];
+
 }

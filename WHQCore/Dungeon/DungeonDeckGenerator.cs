@@ -33,7 +33,6 @@ public class DungeonDeckGenerator
         var entrance =
             coreCards.First(c => c.Name == "Stairway");
 
-
         var objectiveRooms =
             coreCards
                 .Where(card => card.CardType == DungeonCardType.ObjectiveRoom)
@@ -87,13 +86,32 @@ public class DungeonDeckGenerator
 
         finalDeck.AddRange(objectiveSection);
 
+        var eventGenerator =
+            new CardEventGenerator();
+
+        var settings =
+            new AdventureSettings
+            {
+                EventGenerationMode = EventGenerationMode.Cards,
+                HighestBattleLevel = 1
+            };
+
+        var entries =
+            finalDeck
+                .Select(card => new DungeonDeckEntry
+                {
+                    Card = card,
+                    Event = eventGenerator.Generate(settings)
+                })
+                .ToList();
 
         return new DungeonDeck
         {
             Entrance = entrance,
             ObjectiveRoom = chosenObjective,
             Adventure = adventure,
-            Cards = finalDeck
+            Cards = finalDeck,
+            Entries = entries
         };
     }
 }
