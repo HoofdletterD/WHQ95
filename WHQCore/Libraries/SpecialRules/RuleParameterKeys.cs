@@ -24,4 +24,6 @@ public static class RuleParameterKeys
     public const string Strength = "Strength";
     public const string DiceSize = "DiceSize";
     public const string Damage = "Damage";
+
+    public const string MagicLore = "MagicLore";
 }

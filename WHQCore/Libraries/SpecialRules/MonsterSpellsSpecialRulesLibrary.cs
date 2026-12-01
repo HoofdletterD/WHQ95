@@ -12,10 +12,9 @@ public static class MonsterSpellSpecialRulesLibrary
             ["Chaos Dwarf Magic"] = ChaosDwarfMagic,
             ["Dark Elf Magic"] = DarkElfMagic,
             ["Goblin Magic"] = GoblinMagic,
-            ["Necromancy"] = Necromancy,
+            ["Necromantic Magic"] = NecromanticMagic,
             ["Orc Magic"] = OrcMagic,
-            ["Skaven Magic"] = SkavenMagic,
-            ["Vampire Magic"] = VampireMagic
+            ["Skaven Magic"] = SkavenMagic
         };
 
     public static SpecialRule? GetSpecialRuleByName(string name)
@@ -35,11 +34,15 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Beastman Magic",
             "Uses the Beastman Magic spell table.",
-            "A Beastman spellcaster rolls on the Beastman Magic table when casting spells.",
+            "A Beastman Shaman casts spells from the Beastman Magic table.",
             null,
-            ["Magic", "Beastmen"],
+            ["Magic"],
             "images/beastman_magic_icon.png"
-        );
+        )
+        {
+            Parameters = new RuleParameters()
+                .Add(RuleParameterKeys.MagicLore, "Beastman Magic")
+        };
     }
 
     public static SpecialRule ChaosMagic()
@@ -47,11 +50,15 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Chaos Magic",
             "Uses the Chaos Magic spell table.",
-            "A Chaos spellcaster rolls on the Chaos Magic table when casting spells.",
+            "A Chaos Sorcerer casts spells from the Chaos Magic table.",
             null,
-            ["Magic", "Chaos"],
+            ["Magic"],
             "images/chaos_magic_icon.png"
-        );
+        )
+        {
+            Parameters = new RuleParameters()
+                .Add(RuleParameterKeys.MagicLore, "Chaos Magic")
+        };
     }
 
     public static SpecialRule ChaosDwarfMagic()
@@ -59,11 +66,15 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Chaos Dwarf Magic",
             "Uses the Chaos Dwarf Magic spell table.",
-            "A Chaos Dwarf spellcaster rolls on the Chaos Dwarf Magic table when casting spells.",
+            "A Chaos Dwarf Sorcerer casts spells from the Chaos Dwarf Magic table.",
             null,
-            ["Magic", "Chaos Dwarfs"],
+            ["Magic"],
             "images/chaos_dwarf_magic_icon.png"
-        );
+        )
+        {
+            Parameters = new RuleParameters()
+                .Add(RuleParameterKeys.MagicLore, "Chaos Dwarf Magic")
+        };
     }
 
     public static SpecialRule DarkElfMagic()
@@ -71,11 +82,15 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Dark Elf Magic",
             "Uses the Dark Elf Magic spell table.",
-            "A Dark Elf spellcaster rolls on the Dark Elf Magic table when casting spells.",
+            "A Dark Elf Sorcerer casts spells from the Dark Elf Magic table.",
             null,
-            ["Magic", "Dark Elves"],
+            ["Magic"],
             "images/dark_elf_magic_icon.png"
-        );
+        )
+        {
+            Parameters = new RuleParameters()
+                .Add(RuleParameterKeys.MagicLore, "Dark Elf Magic")
+        };
     }
 
     public static SpecialRule GoblinMagic()
@@ -83,23 +98,31 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Goblin Magic",
             "Uses the Goblin Magic spell table.",
-            "A Goblin spellcaster rolls on the Goblin Magic table when casting spells.",
+            "A Goblin Shaman casts spells from the Goblin Magic table.",
             null,
-            ["Magic", "Goblin"],
+            ["Magic"],
             "images/goblin_magic_icon.png"
-        );
+        )
+        {
+            Parameters = new RuleParameters()
+                .Add(RuleParameterKeys.MagicLore, "Goblin Magic")
+        };
     }
 
-    public static SpecialRule Necromancy()
+    public static SpecialRule NecromanticMagic()
     {
         return new SpecialRule(
-            "Necromancy",
-            "Uses the Necromancy spell table.",
-            "The spellcaster rolls on the Necromancy table when casting spells.",
+            "Necromantic Magic",
+            "Uses the Necromantic Magic spell table.",
+            "A Necromancer casts spells from the Necromantic Magic table.",
             null,
             ["Magic", "Undead"],
-            "images/necromancy_icon.png"
-        );
+            "images/necromantic_magic_icon.png"
+        )
+        {
+            Parameters = new RuleParameters()
+                .Add(RuleParameterKeys.MagicLore, "Necromantic Magic")
+        };
     }
 
     public static SpecialRule OrcMagic()
@@ -107,11 +130,15 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Orc Magic",
             "Uses the Orc Magic spell table.",
-            "An Orc spellcaster rolls on the Orc Magic table when casting spells.",
+            "An Orc Shaman casts spells from the Orc Magic table.",
             null,
-            ["Magic", "Orc"],
+            ["Magic"],
             "images/orc_magic_icon.png"
-        );
+        )
+        {
+            Parameters = new RuleParameters()
+                .Add(RuleParameterKeys.MagicLore, "Orc Magic")
+        };
     }
 
     public static SpecialRule SkavenMagic()
@@ -119,22 +146,14 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Skaven Magic",
             "Uses the Skaven Magic spell table.",
-            "A Skaven spellcaster rolls on the Skaven Magic table when casting spells.",
+            "A Skaven spellcaster casts spells from the Skaven Magic table.",
             null,
-            ["Magic", "Skaven"],
+            ["Magic"],
             "images/skaven_magic_icon.png"
-        );
-    }
-
-    public static SpecialRule VampireMagic()
-    {
-        return new SpecialRule(
-            "Vampire Magic",
-            "Uses the Vampire Magic spell table.",
-            "A Vampire rolls on the Vampire Magic table when casting spells.",
-            null,
-            ["Magic", "Undead", "Vampire"],
-            "images/vampire_magic_icon.png"
-        );
+        )
+        {
+            Parameters = new RuleParameters()
+                .Add(RuleParameterKeys.MagicLore, "Skaven Magic")
+        };
     }
 }
