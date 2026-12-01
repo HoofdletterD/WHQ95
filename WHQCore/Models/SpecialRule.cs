@@ -1,4 +1,6 @@
-﻿namespace WHQCore.Models;
+﻿using WHQCore.Libraries.SpecialRules;
+
+namespace WHQCore.Models;
 
 public class SpecialRule
 {
@@ -18,7 +20,6 @@ public class SpecialRule
             Categories = categories;
         ImagePath = imagePath;
     }
-
     public string Name { get; set; }
     public string ShortDescription { get; set; }
     public string LongDescription { get; set; }
@@ -29,6 +30,7 @@ public class SpecialRule
 
     // Optional image path or URL for UI
     public string? ImagePath { get; set; }
+    public RuleParameters Parameters { get; init; } = new();
 
     public override string ToString()
     {

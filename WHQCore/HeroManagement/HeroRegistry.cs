@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using WHQCore.Heroes;
+﻿using WHQCore.Heroes;
 using WHQCore.Heroes.Barbarian;
 using WHQCore.Heroes.DwarfWarrior;
 using WHQCore.Heroes.ElfWarrior;

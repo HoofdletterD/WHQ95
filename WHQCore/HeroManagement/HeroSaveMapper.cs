@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using WHQCore.Cards.Equipment;
+﻿using WHQCore.Cards.Equipment;
 using WHQCore.Cards.MagicItems.RolePlayBookTables;
 using WHQCore.Helpers;
 using WHQCore.Libraries.SpecialRules;
@@ -159,7 +158,7 @@ public static class HeroSaveMapper
         // Restore SpecialRules
         foreach (var ruleName in data.SpecialRules)
         {
-            var specialRule = SpecialRuleLibrary.GetSpecialRuleByName(ruleName);
+            var specialRule = SpecialRulesLibrary.GetSpecialRuleByName(ruleName);
             if (specialRule != null)
                 c.SpecialRules.Add(specialRule);
         }
