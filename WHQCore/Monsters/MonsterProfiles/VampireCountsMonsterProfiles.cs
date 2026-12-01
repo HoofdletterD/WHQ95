@@ -179,8 +179,7 @@ public static class VampireCountsMonsterProfiles
             Armour = 4,
             SpecialRules =
             [
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Dispel 4+",
                 "Fly",
                 "Necromantic Magic 4",
@@ -209,8 +208,7 @@ public static class VampireCountsMonsterProfiles
             Armour = 4,
             SpecialRules =
             [
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Necromantic Magic 4",
                 "Magic Dispel 4+",
                 "Magic Resistance 4+",
@@ -287,8 +285,7 @@ public static class VampireCountsMonsterProfiles
             Armour = 3,
             SpecialRules =
             [
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Fly",
                 "Necromantic Magic 2",
                 "Magic Resistance 5+",
@@ -313,8 +310,7 @@ public static class VampireCountsMonsterProfiles
             Armour = 3,
             SpecialRules =
             [
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Fly",
                 "Necromantic Magic 3",
                 "Magic Resistance 5+",

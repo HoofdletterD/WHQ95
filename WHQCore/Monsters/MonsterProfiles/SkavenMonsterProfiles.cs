@@ -255,8 +255,7 @@ public static class SkavenMonsterProfiles
             Armour = 0,
             SpecialRules =
             [
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Frenzy 4+",
                 "Magic Weapon",
                 "Weeping Blade"
@@ -334,8 +333,7 @@ public static class SkavenMonsterProfiles
             Armour = 6,
             SpecialRules =
             [
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Armed with Doom Glaive",
                 "Dodge 3+",
                 "Frenzy 5+",
@@ -366,8 +364,7 @@ public static class SkavenMonsterProfiles
             Armour = 0,
             SpecialRules =
             [
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Dodge 4+",
                 "Assassinate 4+",
                 "Magic Resistance 5+",
@@ -418,8 +415,7 @@ public static class SkavenMonsterProfiles
             Armour = 6,
             SpecialRules =
             [
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Armed with Doom Glaive",
                 "Dodge 3+",
                 "Frenzy 5+",

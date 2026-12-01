@@ -217,8 +217,7 @@ public static class NeutralMonsterProfiles
             SpecialRules =
             [
                 "Dragon Breath",
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Fly",
                 "Ignore Blows 4+",
                 "Ignore Pain 3D6",
@@ -247,8 +246,7 @@ public static class NeutralMonsterProfiles
             SpecialRules =
             [
                 "Dragon Breath",
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Fly",
                 "Ignore Blows 4+",
                 "Ignore Pain 3D6",
@@ -299,8 +297,7 @@ public static class NeutralMonsterProfiles
             SpecialRules =
             [
                 "Dragon Breath",
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Fly",
                 "Ignore Blows 5+",
                 "Ignore Pain 7",
@@ -328,8 +325,7 @@ public static class NeutralMonsterProfiles
             SpecialRules =
             [
                 "Dragon Breath",
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Fly",
                 "Ignore Blows 4+",
                 "Ignore Pain 7",

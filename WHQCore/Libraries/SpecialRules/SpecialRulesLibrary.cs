@@ -54,10 +54,15 @@ public static class SpecialRulesLibrary
 
     public static SpecialRule MagicAmbush()
     {
+        return MagicAmbush("A");
+    }
+
+    public static SpecialRule MagicAmbush(string value)
+    {
         return new SpecialRule(
             "Magic Ambush",
-            "May launch a magical ambush before combat begins.",
-            "Functions exactly like Ambush, except no spellcaster may cast spells before the attacks begin. If the Monster making the Magic Ambush is also a spellcaster, it may immediately cast an additional set of spells when placed on the board.",
+            $"May launch a magical ambush ({value}) before combat begins.",
+            "Some Monsters are blindingly fast at making their attacks, and can make a Magic Ambush. A Magic Ambush works in exactly the same way as an Ambush, above, except that if the Monsters succeed it is impossible even for the Wizard (or any other spellcaster) to unleash a spell before their attacks start! In addition, if the Monster making the Magic Ambush is a spellcaster, in the first turn it may cast an extra set of spells as soon as it is placed. Those special abilities that are also Magical Ambushes are given the suffix 'Ambush, Magic'.",
             null,
             ["Combat", "Magic", "Ambush"],
             "images/magic_ambush_icon.png"
@@ -71,7 +76,7 @@ public static class SpecialRulesLibrary
             strengthModifier.HasValue
                 ? $"Armed with {weapon} (STR {strengthModifier.Value})."
                 : $"Armed with {weapon}.",
-            "The Monster is equipped with a special weapon.",
+            "Some Monsters may be Armed With a choice of weapons. This entry indicates that on a 1D6 roll in the range a-b these Monsters are armed with weapon 1 and in the range c-d they are armed with weapon 2. For example, entry 43 on the Level 2 Monster Table for Goblins reads: Armed with [1-3] Bows (Str 1) or [4-6] Spears (Fight In Ranks). This indicates that on a 1D6 roll of 1, 2 or 3 all of the Goblins in the group are armed with Bows of Strength 1, while on a 4, 5 or 6 they are armed with Spears.",
             strengthModifier,
             ["Equipment", "Weapon"],
             "images/armed_with_icon.png")
@@ -639,6 +644,15 @@ public static class SpecialRulesLibrary
         // A handful of rules carry a free-form value (a letter, a "+" threshold, or nothing at
         // all) rather than a plain number, so they need their own matching before the generic
         // name-plus-number matchers below.
+        var magicAmbushMatch = Regex.Match(
+            text,
+            @"^Ambush,\s*Magic\s+(?<value>A|[2-6]\+)$",
+            RegexOptions.IgnoreCase);
+        if (magicAmbushMatch.Success)
+        {
+            return MagicAmbush(magicAmbushMatch.Groups["value"].Value);
+        }
+
         var ambushMatch = Regex.Match(text, @"^Ambush(?:\s+(?<value>.+))?$", RegexOptions.IgnoreCase);
         if (ambushMatch.Success)
         {

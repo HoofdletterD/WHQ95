@@ -22,8 +22,7 @@ public static class ChaosDwarfsMonsterProfiles
             Armour = 1,
             SpecialRules =
             [
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Break"
             ]
         },

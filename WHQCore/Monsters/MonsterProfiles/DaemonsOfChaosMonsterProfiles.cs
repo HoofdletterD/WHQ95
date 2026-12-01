@@ -22,8 +22,7 @@ public static class DaemonsOfChaosMonsterProfiles
             Armour = 4,
             SpecialRules =
             [
-                "Ambush",
-                "Magic A",
+                "Ambush, Magic A",
                 "Greater Daemon 13",
                 "Chaos Magic 5",
                 "Fly",
