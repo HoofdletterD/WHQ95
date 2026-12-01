@@ -26,4 +26,5 @@ public static class RuleParameterKeys
     public const string Damage = "Damage";
 
     public const string MagicLore = "MagicLore";
+
 }
