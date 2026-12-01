@@ -6,7 +6,7 @@ public static class DarkElfMagicLore
     {
         return new MonsterMagicLore
         {
-            Name = "Dark Magic",
+            Name = "Dark Elf Magic",
 
             Description = "A Dark Elf Sorcerers may cast one or more spells at the start of each Monsters' Phase. Roll the relevant number of D6 according to the Sorcerer's Magic Rating to determine which spells are cast.",
 

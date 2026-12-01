@@ -11,7 +11,7 @@ public static class MonsterMagicLoreLibrary
             "chaos dwarf magic" => ChaosDwarfMagicLore.Create(),
             "dark elf magic" => DarkElfMagicLore.Create(),
             "goblin magic" => GoblinMagicLore.Create(),
-            "necromancy" => NecromancyLore.Create(),
+            "necromantic magic" => NecromancyLore.Create(),
             "orc magic" => OrcMagicLore.Create(),
             "skaven magic" => SkavenMagicLore.Create(),
             _ => null

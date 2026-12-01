@@ -223,7 +223,22 @@ public static class MonsterSpecialRulesLibrary
 
     public static SpecialRule? FindByProfileText(string text)
     {
-        return GetSpecialRuleByName(text.Trim());
+        var trimmed = text.Trim();
+        var rule = GetSpecialRuleByName(trimmed);
+        if (rule != null)
+        {
+            return rule;
+        }
+
+        // Some Monster-specific weapons are listed on profiles as "Armed with <weapon>", e.g.
+        // "Armed with Axe of Khorne"; fall back to matching the weapon name on its own.
+        const string armedWithPrefix = "Armed with ";
+        if (trimmed.StartsWith(armedWithPrefix, StringComparison.OrdinalIgnoreCase))
+        {
+            rule = GetSpecialRuleByName(trimmed[armedWithPrefix.Length..].Trim());
+        }
+
+        return rule;
     }
 
     public static SpecialRule? GetSpecialRuleByName(string name)

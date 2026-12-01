@@ -1,4 +1,5 @@
-﻿using WHQCore.Models;
+﻿using System.Text.RegularExpressions;
+using WHQCore.Models;
 
 namespace WHQCore.Libraries.SpecialRules;
 
@@ -26,7 +27,12 @@ public static class MonsterSpellSpecialRulesLibrary
 
     public static SpecialRule? FindByProfileText(string text)
     {
-        return GetSpecialRuleByName(text.Trim());
+        var trimmed = text.Trim();
+
+        // Profile text includes the caster's Magic Rating, e.g. "Chaos Dwarf Magic 1".
+        var withoutRating = Regex.Replace(trimmed, @"\s+[A-Za-z0-9]+\+?$", string.Empty).Trim();
+
+        return GetSpecialRuleByName(withoutRating) ?? GetSpecialRuleByName(trimmed);
     }
 
     public static SpecialRule BeastmanMagic()
@@ -34,7 +40,7 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Beastman Magic",
             "Uses the Beastman Magic spell table.",
-            "A Beastman Shaman casts spells from the Beastman Magic table.",
+            "A Beastman Shaman casts spells from the Beastman Magic table. The number mentioned in his special rules reflect how many spells he may cast each monster phase.",
             null,
             ["Magic"],
             "images/beastman_magic_icon.png"
@@ -50,7 +56,7 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Chaos Magic",
             "Uses the Chaos Magic spell table.",
-            "A Chaos Sorcerer casts spells from the Chaos Magic table.",
+            "A Chaos Sorcerer casts spells from the Chaos Magic table. The number mentioned in his special rules reflect how many spells he may cast each monster phase.",
             null,
             ["Magic"],
             "images/chaos_magic_icon.png"
@@ -66,7 +72,7 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Chaos Dwarf Magic",
             "Uses the Chaos Dwarf Magic spell table.",
-            "A Chaos Dwarf Sorcerer casts spells from the Chaos Dwarf Magic table.",
+            "A Chaos Dwarf Sorcerer casts spells from the Chaos Dwarf Magic table. The number mentioned in his special rules reflect how many spells he may cast each monster phase.",
             null,
             ["Magic"],
             "images/chaos_dwarf_magic_icon.png"
@@ -82,7 +88,7 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Dark Elf Magic",
             "Uses the Dark Elf Magic spell table.",
-            "A Dark Elf Sorcerer casts spells from the Dark Elf Magic table.",
+            "A Dark Elf Sorcerer casts spells from the Dark Elf Magic table. The number mentioned in his special rules reflect how many spells he may cast each monster phase.",
             null,
             ["Magic"],
             "images/dark_elf_magic_icon.png"
@@ -98,7 +104,7 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Goblin Magic",
             "Uses the Goblin Magic spell table.",
-            "A Goblin Shaman casts spells from the Goblin Magic table.",
+            "A Goblin Shaman casts spells from the Goblin Magic table. The number mentioned in his special rules reflect how many spells he may cast each monster phase.",
             null,
             ["Magic"],
             "images/goblin_magic_icon.png"
@@ -114,7 +120,7 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Necromantic Magic",
             "Uses the Necromantic Magic spell table.",
-            "A Necromancer casts spells from the Necromantic Magic table.",
+            "A Necromancer casts spells from the Necromantic Magic table. The number mentioned in his special rules reflect how many spells he may cast each monster phase.",
             null,
             ["Magic", "Undead"],
             "images/necromantic_magic_icon.png"
@@ -130,7 +136,7 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Orc Magic",
             "Uses the Orc Magic spell table.",
-            "An Orc Shaman casts spells from the Orc Magic table.",
+            "An Orc Shaman casts spells from the Orc Magic table. The number mentioned in his special rules reflect how many spells he may cast each monster phase.",
             null,
             ["Magic"],
             "images/orc_magic_icon.png"
@@ -146,7 +152,7 @@ public static class MonsterSpellSpecialRulesLibrary
         return new SpecialRule(
             "Skaven Magic",
             "Uses the Skaven Magic spell table.",
-            "A Skaven spellcaster casts spells from the Skaven Magic table.",
+            "A Skaven spellcaster casts spells from the Skaven Magic table. The number mentioned in his special rules reflect how many spells he may cast each monster phase.",
             null,
             ["Magic"],
             "images/skaven_magic_icon.png"

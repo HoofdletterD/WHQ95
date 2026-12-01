@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Text.RegularExpressions;
 ﻿using WHQCore.Models;
 
@@ -624,38 +625,164 @@ public static class SpecialRulesLibrary
 
     public static SpecialRule? FindByProfileText(string text)
     {
-        var match = Regex.Match(text.Trim(), @"^(?<name>[A-Za-z]+(?: [A-Za-z]+)*?)(?: (?<value>\d+))?$");
-        if (!match.Success)
+        text = text.Trim();
+        if (text.Length == 0)
         {
             return null;
         }
 
-        var name = match.Groups["name"].Value.ToLowerInvariant();
-        var value = match.Groups["value"].Value;
+        // Strip a leading footnote marker ("*Tattoos 5+") or quantity prefix ("2 x Magic Item")
+        // before matching, as neither changes which rule is being referenced.
+        text = Regex.Replace(text, @"^\*+\s*", string.Empty);
+        text = Regex.Replace(text, @"^\d+\s*x\s+", string.Empty, RegexOptions.IgnoreCase).Trim();
 
-        return name switch
+        // A handful of rules carry a free-form value (a letter, a "+" threshold, or nothing at
+        // all) rather than a plain number, so they need their own matching before the generic
+        // name-plus-number matchers below.
+        var ambushMatch = Regex.Match(text, @"^Ambush(?:\s+(?<value>.+))?$", RegexOptions.IgnoreCase);
+        if (ambushMatch.Success)
         {
-            "ambush" => Ambush(value),
-            "fear" when int.TryParse(value, out var rating) => Fear(rating),
-            "pinning" => Pinning(value),
-            _ => null
-        };
+            return Ambush(ambushMatch.Groups["value"].Value);
+        }
+
+        var pinningMatch = Regex.Match(text, @"^Pinning(?:\s+(?<value>.+))?$", RegexOptions.IgnoreCase);
+        if (pinningMatch.Success)
+        {
+            return Pinning(pinningMatch.Groups["value"].Value);
+        }
+
+        var armedWithMatch = Regex.Match(
+            text,
+            @"^Armed with\s+(?<weapon>.+?)(?:\s*\(Str(?:ength)?\s*(?<str>\d+)\))?$",
+            RegexOptions.IgnoreCase);
+        if (!armedWithMatch.Success)
+        {
+            // "Throw" is only treated as a thrown weapon (e.g. "Throw Spears (Str 3)") when
+            // followed by a weapon name; a bare number is handled by the Throw(int) rule below.
+            armedWithMatch = Regex.Match(
+                text,
+                @"^Throw\s+(?<weapon>[A-Za-z].*?)(?:\s*\(Str(?:ength)?\s*(?<str>\d+)\))?$",
+                RegexOptions.IgnoreCase);
+        }
+
+        if (armedWithMatch.Success)
+        {
+            var weapon = armedWithMatch.Groups["weapon"].Value.Trim();
+            var strengthModifier = armedWithMatch.Groups["str"].Success
+                ? int.Parse(armedWithMatch.Groups["str"].Value)
+                : (int?)null;
+            return ArmedWith(weapon, strengthModifier);
+        }
+
+        var protectionRingMatch = Regex.Match(text, @"^Protection Ring\s*\(\+?(\d+)T?\)$", RegexOptions.IgnoreCase);
+        if (protectionRingMatch.Success && int.TryParse(protectionRingMatch.Groups[1].Value, out var bonusToughness))
+        {
+            return ProtectionRing(bonusToughness);
+        }
+
+        var tombRotMatch = Regex.Match(text, @"^Tomb Rot\s*\(\d+[Dd](\d+)\)$", RegexOptions.IgnoreCase);
+        if (tombRotMatch.Success && int.TryParse(tombRotMatch.Groups[1].Value, out var diceSize))
+        {
+            return TombRot(diceSize);
+        }
+
+        // Longest/most specific names are matched first so e.g. "Magic Resistance 6+" isn't
+        // mistakenly swallowed by the plain "Magic" rule.
+        return
+            MatchNumeric(text, "Magic Resistance", MagicResistance) ??
+            MatchNumeric(text, "Magic Dispel", MagicDispel) ??
+            MatchNumeric(text, "Magic Drain", MagicDrain) ??
+            MatchExact(text, "Magic Armour", MagicArmour) ??
+            MatchExact(text, "Magic Ambush", MagicAmbush) ??
+            MatchExact(text, "Magic Item", MagicItem) ??
+            MatchExact(text, "Magic Weapon", MagicWeapon) ??
+            MatchNumeric(text, "Magic", Magic) ??
+            MatchNumeric(text, "Assassinate", Assassinate) ??
+            MatchNumeric(text, "Ignore Blows", IgnoreBlows) ??
+            MatchNumeric(text, "Ignore Pain", IgnorePain) ??
+            MatchExact(text, "Large Monster", LargeMonster) ??
+            MatchExact(text, "Never Pinned", NeverPinned) ??
+            MatchExact(text, "Fight In Ranks", FightInRanks) ??
+            MatchExact(text, "Gang Up", GangUp) ??
+            MatchNumeric(text, "Greater Daemon", GreaterDaemon) ??
+            MatchFreeText(text, "Guards", Guards) ??
+            MatchFreeText(text, "Hate", Hate) ??
+            MatchNumeric(text, "Hypnotise", Hypnotise) ??
+            MatchExact(text, "Fatal Damage", FatalDamage) ??
+            MatchExact(text, "Fly", Fly) ??
+            MatchNumeric(text, "Frenzy", Frenzy) ??
+            MatchNumeric(text, "Dodge", Dodge) ??
+            MatchNumeric(text, "Ethereal", Ethereal) ??
+            MatchNumeric(text, "Daemonic", Daemonic) ??
+            MatchNumeric(text, "Chill", Chill) ??
+            MatchExact(text, "Break", Break) ??
+            MatchNumeric(text, "Breathe Fire", BreatheFire) ??
+            MatchNumeric(text, "Fear", Fear) ??
+            MatchExact(text, "Paralysis", Paralysis) ??
+            MatchNumeric(text, "Parry", Parry) ??
+            MatchExact(text, "Petrify", Petrify) ??
+            MatchExact(text, "Plague", Plague) ??
+            MatchExact(text, "Poison", Poison) ??
+            MatchNumeric(text, "Regenerate", Regenerate) ??
+            MatchFreeText(text, "Sting", Sting) ??
+            MatchNumeric(text, "Tattoos", Tattoos) ??
+            MatchNumeric(text, "Terror", Terror) ??
+            MatchNumeric(text, "Throw", Throw) ??
+            MatchExact(text, "Vomit", Vomit) ??
+            MatchNumeric(text, "Web", Web) ??
+            MatchExact(text, "Weeping Blade", WeepingBlade);
+    }
+
+    // Matches rules with no value, e.g. "Fly". Tolerates a simple trailing plural ("Weeping Blades").
+    private static SpecialRule? MatchExact(string text, string name, Func<SpecialRule> factory)
+    {
+        return string.Equals(text, name, StringComparison.OrdinalIgnoreCase) ||
+               string.Equals(text, name + "s", StringComparison.OrdinalIgnoreCase)
+            ? factory()
+            : null;
+    }
+
+    // Matches rules whose value is a trailing number, e.g. "Terror 10" or "Magic Resistance 6+".
+    // Tolerates a trailing parenthetical annotation, e.g. "Magic Resistance 5+ (Ring)".
+    private static SpecialRule? MatchNumeric(string text, string name, Func<int, SpecialRule> factory)
+    {
+        var match = Regex.Match(
+            text,
+            $@"^{Regex.Escape(name)}\s+([+-]?\d+)\+?(?:\s*\(.+\))?$",
+            RegexOptions.IgnoreCase);
+        return match.Success && int.TryParse(match.Groups[1].Value, out var rating)
+            ? factory(rating)
+            : null;
+    }
+
+    // Matches rules whose value is free-form text, either parenthesised ("Guards (Beastman
+    // Shaman)") or trailing ("Hate Elves").
+    private static SpecialRule? MatchFreeText(string text, string name, Func<string, SpecialRule> factory)
+    {
+        var match = Regex.Match(text, $@"^{Regex.Escape(name)}\s*\((.+)\)$", RegexOptions.IgnoreCase);
+        if (!match.Success)
+        {
+            match = Regex.Match(text, $@"^{Regex.Escape(name)}\s+(.+)$", RegexOptions.IgnoreCase);
+        }
+
+        return match.Success ? factory(match.Groups[1].Value.Trim()) : null;
     }
 
     public static SpecialRule? GetSpecialRuleByName(string name)
     {
-        var type = typeof(SpecialRulesLibrary);
-        var props = type.GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+        var methods = typeof(SpecialRulesLibrary)
+            .GetMethods(BindingFlags.Public | BindingFlags.Static)
+            .Where(method => method.ReturnType == typeof(SpecialRule) && method.GetParameters().Length == 0);
 
-        foreach (var prop in props)
+        foreach (var method in methods)
         {
-            if (prop.PropertyType == typeof(SpecialRule) &&
-                prop.GetValue(null) is SpecialRule item &&
-                item.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+            if (method.Invoke(null, null) is SpecialRule rule &&
+                rule.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
             {
-                return item;
+                return rule;
             }
         }
+
         return null;
     }
 }
