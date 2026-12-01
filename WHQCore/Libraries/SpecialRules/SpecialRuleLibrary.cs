@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 ﻿using WHQCore.Models;
 
 namespace WHQCore.Libraries.SpecialRules;
@@ -43,6 +44,26 @@ public static class SpecialRuleLibrary
 
 
 
+
+    public static SpecialRule? FindByProfileText(string text)
+    {
+        var match = Regex.Match(text.Trim(), @"^(?<name>[A-Za-z]+(?: [A-Za-z]+)*?)(?: (?<value>\d+))?$");
+        if (!match.Success)
+        {
+            return null;
+        }
+
+        var name = match.Groups["name"].Value.ToLowerInvariant();
+        var value = match.Groups["value"].Value;
+
+        return name switch
+        {
+            "ambush" => Ambush(value),
+            "fear" when int.TryParse(value, out var rating) => Fear(rating),
+            "pinning" => Pinning(value),
+            _ => null
+        };
+    }
 
     public static SpecialRule? GetSpecialRuleByName(string name)
     {
