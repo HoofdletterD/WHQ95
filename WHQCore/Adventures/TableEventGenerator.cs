@@ -1,11 +1,63 @@
 ﻿using WHQCore.Helpers;
 using WHQCore.Logic;
 using WHQCore.MonsterTables;
+using WHQCore.Events;
 
 namespace WHQCore.Adventures;
 
 public class TableEventGenerator : IEventGenerator
 {
+    public TableEventGenerationResult GenerateTableResult(AdventureSettings settings)
+    {
+        if (Random.Shared.Next(100) < TableEventConfiguration.MonsterEncounterChancePercent)
+        {
+            var d66Roll = DiceRoller.RollD66Int();
+            var entries = BattleLevelMonsterTableResolver.ResolveAll(settings.HighestBattleLevel, d66Roll);
+
+            if (entries.Count == 0 || entries.All(entry => string.IsNullOrWhiteSpace(entry.MonsterProfileId)))
+            {
+                return new TableEventGenerationResult
+                {
+                    Type = "special",
+                    EventName = entries.FirstOrDefault()?.Notes ?? "No Encounter",
+                    Description = entries.FirstOrDefault()?.Notes ?? string.Empty,
+                    BattleLevel = settings.HighestBattleLevel,
+                    D66Roll = d66Roll
+                };
+            }
+
+            return new TableEventGenerationResult
+            {
+                Type = "monster",
+                EventName = "Monster Encounter",
+                BattleLevel = settings.HighestBattleLevel,
+                D66Roll = d66Roll,
+                Monsters =
+                [
+                    .. entries
+                        .Where(entry => !string.IsNullOrWhiteSpace(entry.MonsterProfileId))
+                        .Select(entry => new TableMonsterResult
+                        {
+                            MonsterProfileId = entry.MonsterProfileId,
+                            Quantity = entry.Quantity
+                        })
+                ]
+            };
+        }
+
+        var eventRoll = DiceRoller.RollD66Int();
+        var dungeonEvent = DungeonEventTable.Events.FirstOrDefault(entry => entry.Roll == eventRoll);
+
+        return new TableEventGenerationResult
+        {
+            Type = "encounter",
+            EventName = dungeonEvent?.EventName ?? "Unknown Dungeon Event",
+            Description = dungeonEvent?.Description ?? string.Empty,
+            BattleLevel = settings.HighestBattleLevel,
+            D66Roll = eventRoll
+        };
+    }
+
     public EventGenerationResult Generate(
         AdventureSettings settings)
     {
