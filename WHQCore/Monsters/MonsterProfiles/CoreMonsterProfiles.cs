@@ -62,8 +62,8 @@ public static class CoreMonsterProfiles
         },
         new()
         {
-            Id = "core.night_goblin_archer",
-            Name = "Night Goblin Archer",
+            Id = "core.goblin_archer",
+            Name = "Goblin Archer",
             Allegiance = MonsterAllegiance.Greenskins,
             Move = 4,
             WeaponSkill = 2,
