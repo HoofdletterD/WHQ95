@@ -8,18 +8,9 @@ public class CardEventGenerator : IEventGenerator
     public EventGenerationResult Generate(
         AdventureSettings settings)
     {
-        // The Event deck is a single combined deck of Encounter cards and
-        // Wandering Monster cards, so every individual card has an equal
-        // chance of being drawn regardless of which pile it came from.
-        var encounterCount = CoreEncounterCards.Cards.Count;
-        var monsterCount = CoreMonsterCards.Cards.Count;
-
-        var index = Random.Shared.Next(encounterCount + monsterCount);
-
-        if (index < encounterCount)
+        var draw = EventCardDeck.Draw();
+        if (draw.EncounterCard is { } card)
         {
-            var card = CoreEncounterCards.Cards[index];
-
             return new()
             {
                 EventName = card.CardName,
@@ -28,19 +19,15 @@ public class CardEventGenerator : IEventGenerator
             };
         }
 
-        var monsterCard = CoreMonsterCards.Cards[index - encounterCount];
-
-        var monsters = new List<EncounterMonster>();
-        var profile =
-            MonsterProfileHelper.GetById(
-                monsterCard.MonsterProfileId);
+        var monsterCard = draw.MonsterCard!;
+        var monsters = new List<EncounterMonster>
         {
-            monsters.Add(new EncounterMonster
+            new()
             {
                 Quantity = monsterCard.Quantity,
                 MonsterProfile = MonsterProfileHelper.GetById(monsterCard.MonsterProfileId)
-            });
-        }
+            }
+        };
 
         return new()
         {
