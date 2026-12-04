@@ -13,5 +13,9 @@ public enum RuleUsage
     UnlimitedUses,
 
     DiscardAfterUse,
-    Permanent
+    Permanent,
+    DiscardAfterD6Uses,
+    DiscardAfter2D6Uses,
+    Rechargeable,
+    DiscardAfterBreakage
 }

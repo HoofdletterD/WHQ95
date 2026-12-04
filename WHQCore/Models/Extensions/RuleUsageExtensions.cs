@@ -17,6 +17,10 @@ public static class RuleUsageExtensions
             RuleUsage.UnlimitedUses => "Unlimited Uses",
             RuleUsage.DiscardAfterUse => "Discard After Use",
             RuleUsage.Permanent => "Permanent",
+            RuleUsage.DiscardAfterD6Uses => "Discard after D6 Uses",
+            RuleUsage.Rechargeable => "Rechargeable",
+            RuleUsage.DiscardAfterBreakage => "Discard after Breakage",
+            RuleUsage.DiscardAfter2D6Uses => "Discard after 2D6 uses",
             _ => usage.ToString()
         };
     }
