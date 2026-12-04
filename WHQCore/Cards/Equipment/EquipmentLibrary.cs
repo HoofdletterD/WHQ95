@@ -50,7 +50,7 @@ public static class EquipmentLibrary
 
     public static EquipmentData ElfBow => new(
         "Elf Bow",
-        "Roll an additional dice to wound and choose the highest result. If two 1's are rolled for damage, the dwarf trips over his own beard. Monsters will hit the dwarf Warrior with a +2 modifier until the next turn.",
+        "Hits from the Elf Bow causes 1D6 + 3 Wounds",
         new List<HeroCode> { HeroCode.E },
         ruleUsages: [RuleUsage.PassiveEffect],
         trader: new List<Trader> { Trader.NoTraderAvailable },
@@ -64,6 +64,19 @@ public static class EquipmentLibrary
     public static EquipmentData HealingPotion => new(
         "Healing Potion",
         "Brings one warrior back up to full wounds. One use only. Discard after use.",
+        new List<HeroCode> { HeroCode.All },
+        ruleUsages: [RuleUsage.DiscardAfterUse],
+        trader: new List<Trader> { Trader.NoTraderAvailable },
+        costBuy: 0,
+        costSell: 0,
+        stock: 0,
+        imagePath: "images/equipment/healingPotion.png",
+        inventorySlot: InventorySlot.Pouch
+    );
+
+    public static EquipmentData HandOfDeathScroll => new(
+        "Hand of Death Scroll",
+        "The Hand of Death spell may be cast against any one monster, and causes 3D6 wounds with no modifiers for toughness or armour. The spell costs no power to cast. The scroll may only be used once, and is then discarded..",
         new List<HeroCode> { HeroCode.All },
         ruleUsages: [RuleUsage.DiscardAfterUse],
         trader: new List<Trader> { Trader.NoTraderAvailable },
