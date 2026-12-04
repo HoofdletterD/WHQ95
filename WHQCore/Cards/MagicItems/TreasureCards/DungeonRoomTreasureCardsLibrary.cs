@@ -91,7 +91,7 @@ public static class DungeonRoomTreasureCardsLibrary
     );
 
     public static MagicItemData ReaperSword => new(
-        "ReaperSword",
+        "Reaper Sword",
         "This mighty sword is sharper than a razor. Its keen blade glistens in the light of the lantern, and even in the shadows it shimmers with an eerie inner light.",
         "While your warrior is using this sword he gets +2 Strength.",
         "121",
