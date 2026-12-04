@@ -1,0 +1,23 @@
+﻿using WHQCore.Models.Enums;
+
+namespace WHQCore.Models.Extensions;
+
+public static class RuleUsageExtensions
+{
+    public static string ToDisplayName(this RuleUsage usage)
+    {
+        return usage switch
+        {
+            RuleUsage.None => "None",
+            RuleUsage.PassiveEffect => "Passive Effect",
+            RuleUsage.RequiresAction => "Requires Action",
+            RuleUsage.OneUseOnly => "One Use Only",
+            RuleUsage.OncePerTurn => "Once Per Turn",
+            RuleUsage.OncePerDungeon => "Once Per Dungeon",
+            RuleUsage.UnlimitedUses => "Unlimited Uses",
+            RuleUsage.DiscardAfterUse => "Discard After Use",
+            RuleUsage.Permanent => "Permanent",
+            _ => usage.ToString()
+        };
+    }
+}

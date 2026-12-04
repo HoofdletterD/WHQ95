@@ -8,7 +8,7 @@ public static class HeroStartingEquipmentLibrary
     public static EquipmentData Lantern => new(
         "Lantern",
         "Illuminates the boardsection you're on and the next over boardsection. If any other hero moves outside of illuminated board sections, they will have to roll on the 'Lost in the deep' table",
-        [HeroCode.B, HeroCode.D, HeroCode.E, HeroCode.W],
+        [HeroCode.All],
         trader: [Trader.NoTraderAvailable],
         ruleUsages: [RuleUsage.PassiveEffect],
         costBuy: 0,
@@ -81,7 +81,7 @@ public static class HeroStartingEquipmentLibrary
     public static EquipmentData Rope => new(
         "Rope",
         "Use to escape pit; after each use roll 1D6, on 1 or 2 the rope breaks and is discarded.",
-        [HeroCode.B, HeroCode.D, HeroCode.E, HeroCode.W],
+        [HeroCode.All],
         [Trader.GeneralStore],
         [RuleUsage.RequiresAction],
         30,
@@ -93,7 +93,7 @@ public static class HeroStartingEquipmentLibrary
     public static EquipmentData Sword => new(
         "Sword",
         "Normal damage (1D6 + Warrior's Strength).",
-        [HeroCode.B, HeroCode.D, HeroCode.E, HeroCode.W],
+        [HeroCode.All],
         [Trader.Weaponsmith],
         [RuleUsage.PassiveEffect],
         200,
