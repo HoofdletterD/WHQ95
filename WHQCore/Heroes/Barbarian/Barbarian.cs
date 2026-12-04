@@ -47,8 +47,8 @@ public class Barbarian : HeroBase
 
     public override void ApplyStartingEquipment()
     {
-        Character.Equipment.Add(EquipmentLibrary.Furs);
-        Character.Equipment.Add(EquipmentLibrary.Lantern);
-        Character.Equipment.Add(EquipmentLibrary.Sword);
+        Character.Equipment.Add(HeroStartingEquipmentLibrary.Furs);
+        Character.Equipment.Add(HeroStartingEquipmentLibrary.Lantern);
+        Character.Equipment.Add(HeroStartingEquipmentLibrary.Sword);
     }
 }

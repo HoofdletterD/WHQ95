@@ -62,7 +62,7 @@ public class Wizard : HeroBase
 
     public override void ApplyStartingEquipment()
     {
-        Character.Equipment.Add(EquipmentLibrary.Sword);
-        Character.MagicItems.Add(MagicItemLibrary.HandOfDeathScroll);
+        Character.Equipment.Add(HeroStartingEquipmentLibrary.Sword);
+        Character.Equipment.Add(HeroStartingEquipmentLibrary.HandOfDeathScroll);
     }
 }

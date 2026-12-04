@@ -48,8 +48,8 @@ public class ElfWarrior : HeroBase
 
     public override void ApplyStartingEquipment()
     {
-        Character.Equipment.Add(EquipmentLibrary.Sword);
-        Character.Equipment.Add(EquipmentLibrary.ElfBow);
-        Character.MagicItems.Add(MagicItemLibrary.PotionOfHealing);
+        Character.Equipment.Add(HeroStartingEquipmentLibrary.Sword);
+        Character.Equipment.Add(HeroStartingEquipmentLibrary.ElfBow);
+        Character.Equipment.Add(HeroStartingEquipmentLibrary.HealingPotion);
     }
 }

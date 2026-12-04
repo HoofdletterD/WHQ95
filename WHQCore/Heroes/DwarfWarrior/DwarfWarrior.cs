@@ -47,8 +47,8 @@ public class DwarfWarrior : HeroBase
 
     public override void ApplyStartingEquipment()
     {
-        Character.Equipment.Add(EquipmentLibrary.Rope);
-        Character.Equipment.Add(EquipmentLibrary.DwarfGreatAxe);
-        Character.Equipment.Add(EquipmentLibrary.DwarfenChainmail);
+        Character.Equipment.Add(HeroStartingEquipmentLibrary.Rope);
+        Character.Equipment.Add(HeroStartingEquipmentLibrary.DwarfGreatAxe);
+        Character.Equipment.Add(HeroStartingEquipmentLibrary.DwarfenChainmail);
     }
 }
