@@ -7,6 +7,54 @@ namespace WHQCore.Adventures;
 
 public class TableEventGenerator : IEventGenerator
 {
+    public TableEventGenerationResult GenerateMonsterEncounter(AdventureSettings settings)
+    {
+        while (true)
+        {
+            var d66Roll = DiceRoller.RollD66Int();
+            var entries = BattleLevelMonsterTableResolver.ResolveAll(
+                settings.HighestBattleLevel,
+                d66Roll);
+            var monsters = entries
+                .Where(entry => !string.IsNullOrWhiteSpace(entry.MonsterProfileId))
+                .Select(entry => new TableMonsterResult
+                {
+                    MonsterProfileId = entry.MonsterProfileId,
+                    Quantity = entry.Quantity
+                })
+                .ToList();
+
+            if (monsters.Count == 0)
+            {
+                continue;
+            }
+
+            return new TableEventGenerationResult
+            {
+                Type = "monster",
+                EventName = "Monster Encounter",
+                BattleLevel = settings.HighestBattleLevel,
+                D66Roll = d66Roll,
+                Monsters = monsters
+            };
+        }
+    }
+
+    public TableEventGenerationResult GenerateDungeonEvent(AdventureSettings settings)
+    {
+        var eventRoll = DiceRoller.RollD66Int();
+        var dungeonEvent = DungeonEventTable.Events.FirstOrDefault(entry => entry.Roll == eventRoll);
+
+        return new TableEventGenerationResult
+        {
+            Type = "encounter",
+            EventName = dungeonEvent?.EventName ?? "Unknown Dungeon Event",
+            Description = dungeonEvent?.Description ?? string.Empty,
+            BattleLevel = settings.HighestBattleLevel,
+            D66Roll = eventRoll
+        };
+    }
+
     public TableEventGenerationResult GenerateTableResult(AdventureSettings settings)
     {
         if (Random.Shared.Next(100) < TableEventConfiguration.MonsterEncounterChancePercent)
