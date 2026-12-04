@@ -332,7 +332,7 @@ public static class ObjectiveRoomTreasureLibrary
         "Steeped in the blood of a hydra as it was forged, this blade has taken on some of the properties of these terrible beasts.",
         "On each successful hit, this blade does an extra 6D6 Wounds. The Hydra Sword may be used once per adventure.",
         treasureTableDiceResult: "46",
-        ruleUsages: [RuleUsage.None],
+        ruleUsages: [RuleUsage.OncePerDungeon],
         new List<HeroCode> { HeroCode.All },
         treasureType: [TreasureType.DungeonTreasureMagicWeaponsAndArmor],
         magicItemType: [MagicItemType.Weapon],
