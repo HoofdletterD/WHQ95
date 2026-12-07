@@ -1,6 +1,7 @@
 ﻿using WHQCore.Cards.MagicItems.RolePlayBookTables;
 using WHQCore.Helpers;
 using WHQCore.Libraries.Equipment;
+using WHQCore.Libraries.Equipment.ShopStockItems;
 using WHQCore.Libraries.SpecialRules;
 using WHQCore.Models;
 using WHQCore.Models.Enums;
@@ -123,7 +124,15 @@ public static class HeroSaveMapper
         // Restore Equipment
         foreach (var eq in data.Equipment)
         {
-            var item = EquipmentLibrary.GetEquipmentByName(eq);
+            var item = ArmourerShopItems.All
+                .Concat(WeaponsmithShopItems.All)
+                .Concat(GunsmithShopItems.All)
+                .Concat(FletcherShopItems.All)
+                .Concat(GeneralStoreItems.All)
+                .Concat(AnimalTraderShopItems.All)
+                .Concat(HeroStartingEquipmentLibrary.GetAllEquipment())
+                .FirstOrDefault(item => item.Name.Equals(eq, System.StringComparison.OrdinalIgnoreCase));
+
             if (item != null)
                 c.Equipment.Add(item);
         }
