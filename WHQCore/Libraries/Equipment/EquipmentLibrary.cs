@@ -1,7 +1,7 @@
 ﻿using WHQCore.Models;
 using WHQCore.Models.Enums;
 
-namespace WHQCore.Cards.Equipment;
+namespace WHQCore.Libraries.Equipment;
 
 public static class EquipmentLibrary
 {

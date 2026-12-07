@@ -1,6 +1,6 @@
-﻿using WHQCore.Cards.Equipment;
-using WHQCore.Cards.MagicItems.RolePlayBookTables;
+﻿using WHQCore.Cards.MagicItems.RolePlayBookTables;
 using WHQCore.Helpers;
+using WHQCore.Libraries.Equipment;
 using WHQCore.Libraries.SpecialRules;
 using WHQCore.Models;
 using WHQCore.Models.Enums;
