@@ -7,6 +7,7 @@ public class MagicItemData : IInventoryItem
     // Required for JSON deserialization
     public MagicItemData()
     {
+        TreasureTableDiceResults = [];
         RuleUsages = [];
         Warriors = [];
         TreasureType = [];
@@ -20,7 +21,7 @@ public class MagicItemData : IInventoryItem
         string name,
         string flavor,
         string rules,
-        string treasureTableDiceResult,
+        IEnumerable<int> treasureTableDiceResults,
         IEnumerable<RuleUsage> ruleUsages,
         IEnumerable<HeroCode> warriors,
         IEnumerable<TreasureType> treasureType,
@@ -33,7 +34,7 @@ public class MagicItemData : IInventoryItem
         Name = name;
         Flavor = flavor;
         Rules = rules;
-        TreasureTableDiceResult = treasureTableDiceResult;
+        TreasureTableDiceResults = new HashSet<int>(treasureTableDiceResults);
         RuleUsages = new HashSet<RuleUsage>(ruleUsages);
         Warriors = new HashSet<HeroCode>(warriors);
         TreasureType = new HashSet<TreasureType>(treasureType);
@@ -49,7 +50,7 @@ public class MagicItemData : IInventoryItem
         string name,
         string flavor,
         string rules,
-        string treasureTableDiceResult,
+        IEnumerable<int> treasureTableDiceResults,
         IEnumerable<RuleUsage> ruleUsages,
         IEnumerable<HeroCode> warriors,
         IEnumerable<TreasureType> treasureType,
@@ -58,14 +59,14 @@ public class MagicItemData : IInventoryItem
         string imagePath,
         InventorySlot inventorySlot,
         Dictionary<string, int>? statModifiers = null)
-        : this(name, flavor, rules, treasureTableDiceResult, ruleUsages, warriors, treasureType, magicItemType, costSell, imagePath,
+        : this(name, flavor, rules, treasureTableDiceResults, ruleUsages, warriors, treasureType, magicItemType, costSell, imagePath,
             [inventorySlot], statModifiers)
     { }
 
     public string Name { get; set; } = string.Empty;
     public string Flavor { get; set; } = string.Empty;
     public string Rules { get; set; } = string.Empty;
-    public string TreasureTableDiceResult { get; set; } = string.Empty;
+    public HashSet<int> TreasureTableDiceResults { get; set; } = [];
     public HashSet<RuleUsage> RuleUsages { get; set; }
     public HashSet<HeroCode> Warriors { get; set; }
     public HashSet<TreasureType> TreasureType { get; set; }

@@ -33,10 +33,10 @@ namespace WHQCore.Helpers
         /// <summary>
         /// Gets an item from a library by its D66 table result.
         /// </summary>
-        public static MagicItemData? GetByD66(Type libraryType, string d66Result)
+        public static MagicItemData? GetByD66(Type libraryType, int d66Result)
         {
             return GetAllItemsFromLibrary(libraryType)
-                .FirstOrDefault(i => i.TreasureTableDiceResult == d66Result);
+                .FirstOrDefault(i => i.TreasureTableDiceResults.Contains(d66Result));
         }
     }
 }
