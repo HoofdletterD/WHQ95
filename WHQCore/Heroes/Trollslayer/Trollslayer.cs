@@ -26,6 +26,14 @@ public class Trollslayer : HeroBase
         Character.CurrentWounds = Character.StartingWounds;
         Character.GetRollDetails()["Wounds"] = result.ToString();
         Character.Gold = 0;
+        Character.MaxGold = DiceRoller.RollD6() switch
+        {
+            1 => 1000,
+            2 or 3 or 4 => 2000,
+            5 => 3000,
+            6 => 4000,
+            _ => throw new InvalidOperationException("Invalid gold cap roll.")
+        };
 
         Character.BattleLevel = 1;
         Character.Title = "Slayer";

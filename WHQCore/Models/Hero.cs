@@ -26,6 +26,7 @@ public class Hero(string name, string type)
     public required string? Title { get; set; }
     public int BattleLevel { get; set; } = 1;
     public int Gold { get; set; } = 0;
+    public int? MaxGold { get; set; }
     public int StartingWounds { get; set; }
     public int CurrentWounds { get; set; }
     public required DiceRoller.DiceRollResult? StartingWoundsRoll { get; set; }
