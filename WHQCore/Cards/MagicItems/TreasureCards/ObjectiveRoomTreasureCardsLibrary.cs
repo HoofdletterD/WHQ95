@@ -221,7 +221,7 @@ public static class ObjectiveRoomTreasureCardsLibrary
         "The wearer gains +3 Toughness with no movement penalties. Once worn it fuses to the flesh and cannot be removed. It must be donned immediately or left behind.",
         [],
         [RuleUsage.Permanent],
-        new List<HeroCode> { HeroCode.All },
+        new List<HeroCode> { HeroCode.B, HeroCode.D },
         [TreasureType.TreasurePackTwoObjectiveRoomCard],
         [MagicItemType.Armour],
         1000,
