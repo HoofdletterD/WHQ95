@@ -37,7 +37,7 @@ public class DwarfWarrior : HeroBase
         Character.Initiative = 2;
         Character.Attacks = 1;
         Character.Willpower = 4;
-        Character.EscapePinning = " 5+";
+        Character.EscapePinning = "5+";
     }
 
     public override void ApplyStartingSkills()

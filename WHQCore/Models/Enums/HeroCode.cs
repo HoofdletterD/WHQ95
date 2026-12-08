@@ -9,5 +9,7 @@ public enum HeroCode
     WH, // Witch Hunter
     N, // Noble
     P, // Pit Fighter
+
+    S, // Slayer
     All
 }

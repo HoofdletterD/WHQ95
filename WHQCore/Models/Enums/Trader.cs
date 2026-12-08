@@ -9,5 +9,7 @@ public enum Trader
     AnimalTrader,
     Gunsmith,
     RealEstate,
-    NoTraderAvailable
+    NoTraderAvailable,
+
+    RuneSmith
 }

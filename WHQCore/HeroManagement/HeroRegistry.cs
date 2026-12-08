@@ -2,6 +2,7 @@
 using WHQCore.Heroes.Barbarian;
 using WHQCore.Heroes.DwarfWarrior;
 using WHQCore.Heroes.ElfWarrior;
+using WHQCore.Heroes.Trollslayer;
 using WHQCore.Heroes.Wizard;
 using WHQCore.Models;
 
@@ -39,6 +40,13 @@ public static class HeroRegistry
             "Flexible spellcaster, fragile but versatile in combat.",
             name => new Wizard(name).Character,
             name => new Wizard(name)
+        ),
+        new(
+            "Trollslayer",
+            "Dwarf",
+            "A prideful, hard-hitting, death-seeking Dwarf Fighter",
+            name => new Trollslayer(name).Character,
+            name => new Trollslayer(name)
         )
     ];
 }

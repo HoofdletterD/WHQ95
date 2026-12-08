@@ -114,6 +114,18 @@ public static class HeroStartingEquipmentLibrary
         "images/equipment/Furs.png",
         InventorySlot.Back);
 
+    public static EquipmentData RuneAxe => new(
+        "Rune Axe",
+        "Magical Axe which causes an extra wound every time it strikes.",
+        [HeroCode.S],
+        [Trader.RuneSmith],
+        [RuleUsage.None],
+        0,
+        0,
+        01,
+        "images/equipment/RuneAxe.png",
+        InventorySlot.MainHand);
+
     public static List<EquipmentData> GetAllEquipment() =>
         typeof(HeroStartingEquipmentLibrary)
             .GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
