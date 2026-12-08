@@ -583,7 +583,7 @@ public static class ObjectiveRoomTreasureCardsLibrary
     public static MagicItemData WandOfDiabolum => new(
         "Wand of Diabolum",
         "This wand is pure white, shot through with streaks of diabolum, a bright red substance capable of harnessing magical energy.",
-        "WWhile using this want, all of your spells have their casting number reduced by one.",
+        "While using this want, all of your spells have their casting number reduced by one.",
         [],
         new[] { RuleUsage.Permanent },
         new List<HeroCode> { HeroCode.W },
