@@ -6,6 +6,16 @@ namespace WHQCore.Heroes.Trollslayer;
 
 public class TrollslayerProgressionService : BaseHeroProgressionService
 {
+    protected override bool HasTrainingFunds(Hero character, int cost) =>
+        character.Worthiness >= cost;
+
+    protected override string TrainingResourceName => "worthiness";
+
+    protected override void SpendTrainingFunds(Hero character, int cost)
+    {
+        character.Worthiness -= cost;
+    }
+
     protected override Skill? GetSkillByRoll(string roll)
     {
         return TrollslayerSkillsLibrary.GetSkillByValue(roll);

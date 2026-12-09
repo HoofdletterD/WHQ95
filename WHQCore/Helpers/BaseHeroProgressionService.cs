@@ -29,11 +29,11 @@ public abstract class BaseHeroProgressionService : IHeroProgression
             );
         }
 
-        if (character.Gold < cost)
+        if (!HasTrainingFunds(character, cost))
         {
             return new LevelUpResult(
                 false,
-                $"Not enough gold to level up (need {cost}).",
+                $"Not enough {TrainingResourceName} to level up (need {cost}).",
                 character.BattleLevel
             );
         }
@@ -47,7 +47,7 @@ public abstract class BaseHeroProgressionService : IHeroProgression
             );
         }
 
-        character.Gold -= cost;
+        SpendTrainingFunds(character, cost);
         character.BattleLevel++;
 
         ApplyProgression(character);
@@ -59,6 +59,15 @@ public abstract class BaseHeroProgressionService : IHeroProgression
         );
     }
 
+    protected virtual bool HasTrainingFunds(Hero character, int cost) =>
+        character.Gold >= cost;
+
+    protected virtual string TrainingResourceName => "gold";
+
+    protected virtual void SpendTrainingFunds(Hero character, int cost)
+    {
+        character.Gold -= cost;
+    }
 
     protected abstract Skill? GetSkillByRoll(string roll);
 
