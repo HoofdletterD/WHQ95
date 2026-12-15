@@ -68,6 +68,14 @@ public class EquipmentData : IInventoryItem
     public int CostSell { get; set; }
     public int Stock { get; set; }
 
+    public int? StockQuantityBonus { get; init; }
+    public int? StockQuantityLimit { get; init; }
+    public int? PurchaseQuantityBonus { get; init; }
+    public int? CostDiceMultiplier { get; init; }
+    public bool GrantsD6Items { get; init; }
+    public string? PurchaseItemName { get; init; }
+    public string? RecordName { get; init; }
+
     public string ImagePath { get; set; } = string.Empty;
 
     public Dictionary<string, int> StatModifiers { get; set; }

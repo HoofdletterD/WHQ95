@@ -11,5 +11,7 @@ public enum Trader
     RealEstate,
     NoTraderAvailable,
 
-    RuneSmith
+    RuneSmith,
+    DwarfGuildmasters,
+    ElfQuarter
 }
