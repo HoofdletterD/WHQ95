@@ -6,12 +6,10 @@ public enum RuleUsage
 
     PassiveEffect,
     RequiresAction,
-
     OneUseOnly,
     OncePerTurn,
     OncePerDungeon,
     UnlimitedUses,
-
     DiscardAfterUse,
     Permanent,
     DiscardAfterD6Uses,
