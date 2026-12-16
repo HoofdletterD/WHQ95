@@ -16,7 +16,8 @@ public static class DungeonCards
             TileCount = 16,
             AdditionalDoors = 1,
             Lore = "Shards of flickering, unnatural green light pierce the darkness from within this room.",
-            Rules = "The Circle of Power will always trigger an Event Card, unless the Adventure Book states otherwise."
+            Rules = "The Circle of Power will always trigger an Event Card, unless the Adventure Book states otherwise.",
+            ImagePath = "assets/DungeonTiles/Core/CircleOfPower.jpg"
         },
 
         new()
@@ -29,7 +30,8 @@ public static class DungeonCards
             TileCount = 12,
             AdditionalDoors = 1,
             Lore = "The corridor suddenly and sharply twists into the darkness.",
-            Rules = "The Corner will always be empty unless the Adventure Book states otherwise, or an Unexpected Event is rolled during the power phase."
+            Rules = "The Corner will always be empty unless the Adventure Book states otherwise, or an Unexpected Event is rolled during the power phase.",
+            ImagePath = "assets/DungeonTiles/Core/Corner.jpg"
         },
 
         new()
@@ -42,7 +44,8 @@ public static class DungeonCards
             TileCount = 16,
             AdditionalDoors = 1,
             Lore = "What little light penetrates this room seems to be absorbed by its deep blue floor.",
-            Rules = "The Dungeon Cell will always trigger an Event Card, unless the Adventure Book states otherwise."
+            Rules = "The Dungeon Cell will always trigger an Event Card, unless the Adventure Book states otherwise.",
+            ImagePath = "assets/DungeonTiles/Core/DungeonCell.jpg"
         },
 
         new()
@@ -55,7 +58,8 @@ public static class DungeonCards
             TileCount = 32,
             AdditionalDoors = 0,
             Lore = "The dim light of a single lamp suspended from the ceiling barely penetrates the shadows of this dark and forbidding room.",
-            Rules = "See the Adventure Book for details of the Fighting Pit"
+            Rules = "See the Adventure Book for details of the Fighting Pit",
+            ImagePath = "assets/DungeonTiles/Core/FightingPit.jpg"
         },
 
         new()
@@ -68,7 +72,8 @@ public static class DungeonCards
             TileCount = 32,
             AdditionalDoors = 0,
             Lore = "A deep red light seeps out from this room, suffusing the area with a burning glow. The air is almost too hot to breathe and the walls are warm to the touch.",
-            Rules = "See the Adventure Book for details of the Firechasm."
+            Rules = "See the Adventure Book for details of the Firechasm.",
+            ImagePath = "assets/DungeonTiles/Core/Firechasm.jpg"
         },
 
         new()
@@ -81,7 +86,8 @@ public static class DungeonCards
             TileCount = 32,
             AdditionalDoors = 0,
             Lore = "A faint yellow glow emanates from this room, and you can just hear the trickle of running water.",
-            Rules = "See the Adventure Book for details of the Fountain of Light."
+            Rules = "See the Adventure Book for details of the Fountain of Light.",
+            ImagePath = "assets/DungeonTiles/Core/FountainOfLight.jpg"
         },
 
         new()
@@ -94,7 +100,8 @@ public static class DungeonCards
             TileCount = 16,
             AdditionalDoors = 1,
             Lore = "The dim light of your lantern illuminates what appears to be a floor covered in a checkerboard pattern.",
-            Rules = "The Guard Room will always trigger an Event Card, unless the Adventure Book states otherwise."
+            Rules = "The Guard Room will always trigger an Event Card, unless the Adventure Book states otherwise.",
+            ImagePath = "assets/DungeonTiles/Core/Guardroom.jpg"
         },
 
         new()
@@ -107,7 +114,8 @@ public static class DungeonCards
             TileCount = 32,
             AdditionalDoors = 0,
             Lore = "The wan light of your lantern glints off the cold stone walls of this chamber, revealing a hideous stone idol at the far end of the room.",
-            Rules = "See the Adventure Book for details of the Idol Chamber."
+            Rules = "See the Adventure Book for details of the Idol Chamber.",
+            ImagePath = "assets/DungeonTiles/Core/IdolChamber.jpg"
         },
 
         new()
@@ -120,7 +128,8 @@ public static class DungeonCards
             TileCount = 16,
             AdditionalDoors = 1,
             Lore = "As your peer into the gloom, the lantern's light glints off what seems to be bones.",
-            Rules = "The Monsters' Room will always trigger an Event Card, unless the Adventure Book states otherwise."
+            Rules = "The Monsters' Room will always trigger an Event Card, unless the Adventure Book states otherwise.",
+            ImagePath = "assets/DungeonTiles/Core/Monsterlair.jpg"
         },
 
         new()
@@ -133,7 +142,8 @@ public static class DungeonCards
             TileCount = 12,
             AdditionalDoors = 1,
             Lore = "You are standing just inside a dank, dark expanse of corridor that disappears into the gloom.",
-            Rules = "The Passageway will always be empty unless the Adventure Book states otherwise, or an Unexpected Event is rolled during the power phase."
+            Rules = "The Passageway will always be empty unless the Adventure Book states otherwise, or an Unexpected Event is rolled during the power phase.",
+            ImagePath = "assets/DungeonTiles/Core/Passageway1.jpg"
         },
 
         new()
@@ -146,7 +156,8 @@ public static class DungeonCards
             TileCount = 12,
             AdditionalDoors = 1,
             Lore = "You almost stumble and fall down a set of slimy stone steps that descend into the darkness.",
-            Rules = "The Stairway will always be empty unless the Adventure Book states otherwise, or an Unexpected Event is rolled during the power phase."
+            Rules = "The Stairway will always be empty unless the Adventure Book states otherwise, or an Unexpected Event is rolled during the power phase.",
+            ImagePath = "assets/DungeonTiles/Core/Stairway.jpg"
         },
 
         new()
@@ -159,7 +170,8 @@ public static class DungeonCards
             TileCount = 16,
             AdditionalDoors = 2,
             Lore = "The passage divides into two here, leaving you with no idea as to which direction to take.",
-            Rules = "The T-Junction will always be empty unless the Adventure Book states otherwise, or an Unexpected Event is rolled during the power phase. When the warriors find this room, split the dungeon deck between the two exits."
+            Rules = "The T-Junction will always be empty unless the Adventure Book states otherwise, or an Unexpected Event is rolled during the power phase. When the warriors find this room, split the dungeon deck between the two exits.",
+            ImagePath = "assets/DungeonTiles/Core/Tjunction.jpg"
         },
 
         new()
@@ -172,7 +184,8 @@ public static class DungeonCards
             TileCount = 32,
             AdditionalDoors = 0,
             Lore = "A chill breeze blows from the room. In the flickering light, you can make out the shape of a stone slab inside.",
-            Rules = "See the Adventure Book for details of the Tomb Chamber."
+            Rules = "See the Adventure Book for details of the Tomb Chamber.",
+            ImagePath = "assets/DungeonTiles/Core/TombChamber.jpg"
         },
 
         new()
@@ -185,7 +198,8 @@ public static class DungeonCards
             TileCount = 16,
             AdditionalDoors = 1,
             Lore = "By the flickering light of your lantern, you can just make out a small rough-hewn room.",
-            Rules = "The Torture Chamber will always trigger an Event Card, unless the Adventure Book states otherwise."
+            Rules = "The Torture Chamber will always trigger an Event Card, unless the Adventure Book states otherwise.",
+            ImagePath = "assets/DungeonTiles/Core/TortureChamber.jpg"
         },
 
         new()
@@ -198,7 +212,8 @@ public static class DungeonCards
             TileCount = 16,
             AdditionalDoors = 1,
             Lore = "The stench of decay hangs heavy in the air, emanating from a bottomless shaft in the center of the room.",
-            Rules = "The Well of Doom will always trigger an Event Card, unless the Adventure Book states otherwise."
+            Rules = "The Well of Doom will always trigger an Event Card, unless the Adventure Book states otherwise.",
+            ImagePath = "assets/DungeonTiles/Core/WellofDoom.jpg"
         },
 
         new()

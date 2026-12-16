@@ -51,6 +51,11 @@ public record DungeonCard
     public string Rules { get; init; } = string.Empty;
 
     /// <summary>
+    /// Path to the card artwork in the frontend assets.
+    /// </summary>
+    public string ImagePath { get; init; } = string.Empty;
+
+    /// <summary>
     /// Whether this card creates a dungeon branch.
     /// Useful for T-Junctions and similar cards.
     /// </summary>
