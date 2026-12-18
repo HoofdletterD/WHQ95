@@ -4,7 +4,7 @@
     {
 
         // TODO: Add images of settlements
-        // TODO: Add special Locations: Wizards Guild, Alchemist.
+        // TODO: Add special Locations: Wizards Guild,
         // TODO: Party Creation
         // TODO: Add other heroes
 
@@ -12,7 +12,7 @@
 
         // TODO: Add everything for Lair of the Orc Lord and Catacombs of Terror 
 
-
+        // DONE: Add special Locations: Alchemist.
         // DONE: Expand Library with Warrior Actions
         // DONE: Show all Objective Rooms and possible adventures in Library.
         // DONE: Add Images of Heroes
