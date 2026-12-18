@@ -4,12 +4,15 @@
     {
 
         // TODO: Add images of settlements
-        // TODO: Expand Library with Warrior Actions
-        // TODO: All Basic Rules in Rulebook mode to Library.
-        // TODO: Add everything for Lair of the Orc Lord and Catacombs of Terror 
         // TODO: Add special Locations: Wizards Guild, Alchemist.
         // TODO: Party Creation
         // TODO: Add other heroes
+
+        // TODO: Expand Library with Warrior Actions
+        // TODO: All Basic Rules in Rulebook mode to Library.
+
+        // TODO: Add everything for Lair of the Orc Lord and Catacombs of Terror 
+
 
 
         // DONE: Show all Objective Rooms and possible adventures in Library.
