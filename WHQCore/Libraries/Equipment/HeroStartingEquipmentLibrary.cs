@@ -5,6 +5,43 @@ namespace WHQCore.Libraries.Equipment;
 
 public static class HeroStartingEquipmentLibrary
 {
+    public static EquipmentData WizardsStaff => new(
+        "Wizard's Staff",
+        "A magical staff for a Wizard. In hand-to-hand combat it suffers -1 to hit and causes 1D6 plus the Wizard's Strength Wounds. While carried it grants +1 Toughness. Once per adventure, re-roll the Wizard's Power in the Power Phase. It can store up to 6 Power tokens.",
+        [HeroCode.W],
+        trader: [Trader.NoTraderAvailable],
+        ruleUsages: [RuleUsage.Rechargeable, RuleUsage.PassiveEffect],
+        costBuy: 500,
+        costSell: 0,
+        stock: 0,
+        imagePath: "images/equipment/WizardsStaff.png",
+        inventorySlot: InventorySlot.TwoHanded,
+        statModifiers: new Dictionary<string, int> { { "Toughness", 1 } });
+
+    public static EquipmentData PotionOfStrength => CreatePotion(
+        "Potion of Strength",
+        "Drink to gain +1 Strength for one turn. On a further roll of 6, gain an extra +1 Strength for the rest of the adventure.");
+
+    public static EquipmentData PotionOfToughness => CreatePotion(
+        "Potion of Toughness",
+        "Drink to gain +1 Toughness for one turn. On a further roll of 6, gain an extra +1 Toughness for the rest of the adventure.");
+
+    public static EquipmentData PotionOfBattle => CreatePotion(
+        "Potion of Battle",
+        "Drink to gain +1 Attack for one turn.");
+
+    public static EquipmentData PotionOfSwiftness => CreatePotion(
+        "Potion of Swiftness",
+        "Drink to gain +1D6 Movement and automatically break from pinning for one turn.");
+
+    public static EquipmentData PotionOfInstability => CreatePotion(
+        "Potion of Instability",
+        "For one turn, the drinker is ethereal: cannot be pinned or attacked and cannot attack or cast magic.");
+
+    public static EquipmentData PotionOfFlight => CreatePotion(
+        "Potion of Flight",
+        "For one turn, fly 1D6+2 squares, ignore obstacles, and do not suffer pinning. If adjacent to a Monster at the end of the flight, attack it.");
+
     public static EquipmentData Lantern => new(
         "Lantern",
         "Illuminates the boardsection you're on and the next over boardsection. If any other hero moves outside of illuminated board sections, they will have to roll on the 'Lost in the deep' table",
@@ -16,6 +53,18 @@ public static class HeroStartingEquipmentLibrary
         stock: 0,
         imagePath: "images/equipment/Lantern.png",
         inventorySlot: InventorySlot.Waist);
+
+    private static EquipmentData CreatePotion(string name, string rules) => new(
+        name,
+        rules,
+        [HeroCode.All],
+        trader: [Trader.NoTraderAvailable],
+        ruleUsages: [RuleUsage.OneUseOnly],
+        costBuy: 0,
+        costSell: 0,
+        stock: 0,
+        imagePath: "images/equipment/Potion.png",
+        inventorySlot: InventorySlot.Pouch);
 
     public static EquipmentData DwarfGreatAxe => new(
         "Dwarf Great Axe",

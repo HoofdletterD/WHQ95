@@ -21,6 +21,7 @@ public static class RuleUsageExtensions
             RuleUsage.Rechargeable => "Rechargeable",
             RuleUsage.DiscardAfterBreakage => "Discard after Breakage",
             RuleUsage.DiscardAfter2D6Uses => "Discard after 2D6 uses",
+            RuleUsage.D6Uses => "D6 Uses",
             _ => usage.ToString()
         };
     }

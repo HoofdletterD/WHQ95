@@ -15,5 +15,6 @@ public enum RuleUsage
     DiscardAfterD6Uses,
     DiscardAfter2D6Uses,
     Rechargeable,
-    DiscardAfterBreakage
+    DiscardAfterBreakage,
+    D6Uses,
 }
