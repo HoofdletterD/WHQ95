@@ -87,7 +87,7 @@ public static class DungeonRoomTreasureCardsLibrary
         [MagicItemType.Boots],
         400,
         "images/magicitems/treasurecards/MoradrielsBoots.png",
-        InventorySlot.Pouch
+        InventorySlot.Legs
     );
 
     public static MagicItemData ReaperSword => new(
@@ -213,7 +213,7 @@ public static class DungeonRoomTreasureCardsLibrary
         [MagicItemType.Item],
         450,
         "images/magicitems/treasurecards/FingerOfDoomScroll.png",
-        InventorySlot.OffHand
+        InventorySlot.Pouch
     );
 
     public static MagicItemData Firebomb => new(
