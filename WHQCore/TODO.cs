@@ -2,14 +2,15 @@
 {
     internal class TODO
     {
-
+        // TODO: Add Login
         // TODO: Add images of settlements
         // TODO: Add Icons for items within inventory
         // TODO: Party Creation
-        // TODO: Add other heroes
+
 
         // TODO: Add everything for Lair of the Orc Lord and Catacombs of Terror 
 
+        // TODO: Add other heroes
 
         // DONE: Add Equipment model like Diablo
         // DONE: All Basic Rules in Rulebook mode to Library.
