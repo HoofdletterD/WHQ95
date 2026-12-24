@@ -30,7 +30,7 @@ public static class ObjectiveRoomTreasureLibrary
         magicItemType: [MagicItemType.Item],
         costSell: 700,
         imagePath: "images/objectiveroomtreasure/chaliceofsorcery.png",
-        inventorySlot: InventorySlot.OffHand
+        inventorySlot: InventorySlot.Pouch
     );
 
     public static MagicItemData EnchantedJadeAmulet => new(
@@ -58,7 +58,7 @@ public static class ObjectiveRoomTreasureLibrary
         magicItemType: [MagicItemType.Item],
         costSell: 1000,
         imagePath: "images/objectiveroomtreasure/bookofarcaneknowledge.png",
-        inventorySlot: InventorySlot.OffHand
+        inventorySlot: InventorySlot.Pouch
     );
 
     public static MagicItemData BroochOfPower => new(
@@ -114,7 +114,7 @@ public static class ObjectiveRoomTreasureLibrary
         magicItemType: [MagicItemType.Item],
         costSell: 500,
         imagePath: "images/objectiveroomtreasure/runeofdeath.png",
-        inventorySlot: InventorySlot.OffHand
+        inventorySlot: InventorySlot.Pouch
     );
 
     public static MagicItemData CrownOfSorcery => new(
@@ -148,7 +148,7 @@ public static class ObjectiveRoomTreasureLibrary
     public static MagicItemData TabletOfAdain => new(
         "Tablet of Adain",
         "This stone tablet weighs surprisingly little and is covered in indecipherable hatching and markings.",
-        "When used by a Wizard, the Tablet of Adain allows you to re-roll any or all of his 'spell determining dice' when he goes up a Battle level. You may only re-roll each dice once and must take the result of the second roll, even if it is worse.",
+        "When used by a Wizard, the Tablet of Adain allows you to re-roll any or all of his 'spell determining dice' when he goes up a Battle level (see 'New Spells' in the Wizards' Training section). You may only re-roll each dice once and must take the result of the second roll, even if it is worse.",
         treasureTableDiceResults: [25],
         ruleUsages: [RuleUsage.Permanent],
         new List<HeroCode> { HeroCode.W },
@@ -156,7 +156,7 @@ public static class ObjectiveRoomTreasureLibrary
         magicItemType: [MagicItemType.Item],
         costSell: 1000,
         imagePath: "images/objectiveroomtreasure/tabletofadain.png",
-        inventorySlot: InventorySlot.OffHand
+        inventorySlot: InventorySlot.Pouch
     );
 
     public static MagicItemData ArmourOfTaakan => new(
@@ -274,7 +274,7 @@ public static class ObjectiveRoomTreasureLibrary
     public static MagicItemData BaneSword => new(
         "Bane Sword",
         "As soon as it is drawn in the presence of its hated foe this blade snarls and growls, eager to spill blood.",
-        "Make a D66 roll on the Monster Table that is the same level as your Warrior's Battle-level. The sword does 2 x normal damage against all Monsters of that race.",
+        "As soon as your Warrior finds this sword make a D66 roll on the Monster Table that is the same level as your Warrior's Battle-level. The sword does 2 x normal damage against all Monsters of that race (if you roll Skaven Assassins, for instance, the Bane Sword affects all Skaven).",
         treasureTableDiceResults: [42],
         ruleUsages: [RuleUsage.Permanent],
         new List<HeroCode> { HeroCode.All },
@@ -358,7 +358,7 @@ public static class ObjectiveRoomTreasureLibrary
     public static MagicItemData AxeOfSlaying => new(
         "Axe of Slaying",
         "This axe was once wielded by the Dwarf Giantslayer Umgrul Grunnson at the final battle of Karak Azgal.",
-        "This axe automatically hits its target. Instead of a normal damage roll, roll 1D6: if 1 the axe causes 1D6+Strength Wounds, if 2 then 2D6+Strength, etc. Use for one turn per adventure.",
+        "This axe automatically hits its target - the wielder does not have to make a to hit roll. In addition, instead of a normal damage roll, to work out the axe's damage roll 1D6: if the score is a 1 the axe causes 1D6 (+ Strength) Wounds, if the score is a 2 the axe causes 2D6 (+ Strength) Wounds, and so on. Use for one turn per adventure.",
         treasureTableDiceResults: [52],
         ruleUsages: [RuleUsage.None],
         new List<HeroCode> { HeroCode.D },
@@ -400,7 +400,7 @@ public static class ObjectiveRoomTreasureLibrary
     public static MagicItemData BowOfLoren => new(
         "Bow Of Loren",
         "This slender bow was fashioned by the Wood Elves of Loren.",
-        "This bow inflicts 1D6 Wounds per Battle-level of the wielder. If this is sufficient to kill the target outright, and there is a Monster directly behind it in the line of fire, the arrow continues hitting that Monster too, until none remain or one survives.",
+        "This bow inflicts 1D6 Wounds per Battle-level of the wielder. If this is sufficient to kill the target outright, and there is a Monster directly behind it in the direction the bow was fired, the arrow continues, hitting that Monster too. This process continues until either there are no more Monsters in the direct line of fire, or one of them survives.",
         treasureTableDiceResults: [55],
         ruleUsages: [RuleUsage.Permanent],
         new List<HeroCode> { HeroCode.E },
@@ -413,7 +413,7 @@ public static class ObjectiveRoomTreasureLibrary
 
     public static MagicItemData SurefireBow => new(
         "Surefire Bow",
-        "This elegant bow has a single rune of Surefire. Ancient stories tell of a bow that never misses.",
+        "This elegant bow has a single rune of Surefire. Ancient stories tell of a bow that never misses and this may be that very weapon...",
         "This bow has Strength 4 and adds +2 to the wielder's to hit roll.",
         treasureTableDiceResults: [56],
         ruleUsages: [RuleUsage.Permanent],
@@ -442,7 +442,7 @@ public static class ObjectiveRoomTreasureLibrary
     public static MagicItemData ArmourOfMeteoricIron => new(
         "Armour of Meteoric Iron",
         "This armour's appearance is pitted and dull, but it glows with a dim radiance that betrays its true nature.",
-        "This armour gives its wearer +3 Toughness, with no deductions for movement. Once worn it fuses to the flesh and cannot be removed. Must be worn immediately or left where found.",
+        "This armour gives its wearer +3 Toughness, with no deductions for movement. However, once worn it fuses to the flesh and cannot be removed. Unfortunately, because the armour is so heavy, it cannot be carried. It must be worn immediately or left where it is found.",
         treasureTableDiceResults: [62],
         ruleUsages: [RuleUsage.None],
         new List<HeroCode> { HeroCode.B, HeroCode.D },
@@ -456,7 +456,7 @@ public static class ObjectiveRoomTreasureLibrary
     public static MagicItemData ShieldOfPtolos => new(
         "Shield of Ptolos",
         "This shield throws a shimmering haze around its bearer, making him a difficult target in battle.",
-        "This shield gives the bearer +2 Toughness. The first time the bearer's counter is pulled for missile fire, you may put it back and draw again. If it comes up a second time, he is hit as normal.",
+        "This shield gives the bearer +2 Toughness. In addition, when drawing Warrior counters to determine who has been hit by missile fire, the first time the bearer's counter is pulled out you may put it back and draw again. If it comes up a second or subsequent time he is hit as normal.",
         treasureTableDiceResults: [63],
         ruleUsages: [RuleUsage.None],
         new List<HeroCode> { HeroCode.B, HeroCode.D },
@@ -498,7 +498,7 @@ public static class ObjectiveRoomTreasureLibrary
     public static MagicItemData StaffOfCommand => new(
         "Staff of Command",
         "This staff had runes of command burned into it many centuries ago.",
-        "Once per Event the Wizard may use this staff to attempt to control any Monster on the board. Roll 1D6. On a score of 1-4 the magic fails. On a score of 5-6 the Wizard may choose one Monster and make it do whatever he wants, as long as the action does not cause it to harm itself. At the end of the turn, the possessed Monster returns to normal.",
+        "Once per Event the Wizard may use this staff to attempt to control any Monster on the board. The attempt must be made as soon as the Monsters appear. Roll 1D6. On a score of 1, 2, 3 or 4 the magic fails. On a score of 5 or 6 the Wizard may choose one Monster and make it do whatever he wants, as long as the action does not cause it to harm itself. The Monster fights in the Warriors' phase and if it kills another Monster no-one gets the gold. At the end of the turn, the possessed Monster returns to normal.",
         treasureTableDiceResults: [66],
         ruleUsages: [RuleUsage.None],
         new List<HeroCode> { HeroCode.W },

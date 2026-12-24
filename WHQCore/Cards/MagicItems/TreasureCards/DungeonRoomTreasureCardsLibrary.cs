@@ -768,7 +768,7 @@ public static class DungeonRoomTreasureCardsLibrary
         [MagicItemType.Item],
         250,
         "images/TreasurePackOneDungeonRoomCard/DomeOfPower.png",
-        InventorySlot.Pouch);
+        InventorySlot.Head);
 
     public static MagicItemData FangedDeathHelm => new(
         "Fanged Death Helm",
@@ -820,7 +820,7 @@ public static class DungeonRoomTreasureCardsLibrary
         [MagicItemType.Item],
         400,
         "images/TreasurePackOneDungeonRoomCard/Glowstone.png",
-        InventorySlot.Pouch);
+        InventorySlot.Neck);
 
     public static MagicItemData Gold1D6x50 => new(
         "Gold (1D6x50)",
@@ -859,7 +859,7 @@ public static class DungeonRoomTreasureCardsLibrary
         [MagicItemType.Item],
         0,
         "images/TreasurePackOneDungeonRoomCard/HolyArtefact.png",
-        InventorySlot.Pouch);
+        InventorySlot.None);
 
     public static MagicItemData LifebringerSpellScroll => new(
         "Lifebringer Spell Scroll",
@@ -898,7 +898,7 @@ public static class DungeonRoomTreasureCardsLibrary
         [MagicItemType.Item],
         0,
         "images/TreasurePackOneDungeonRoomCard/PearlNecklace.png",
-        InventorySlot.Pouch);
+        InventorySlot.None);
 
     public static MagicItemData PitOfDespairScroll => new(
         "Pit of Despair Scroll",
@@ -1472,7 +1472,7 @@ public static class DungeonRoomTreasureCardsLibrary
         [MagicItemType.Axe],
         400,
         "images/TreasurePackTwoObjectiveRoomCard/OgreSlayer.png",
-        InventorySlot.MainHand);
+        InventorySlot.TwoHanded);
 
     public static MagicItemData InvisibilitySpellScroll => new(
         "Invisibility Spell Scroll",
@@ -1512,7 +1512,6 @@ public static class DungeonRoomTreasureCardsLibrary
         150,
         "images/TreasurePackTwoObjectiveRoomCard/IconOfCombat.png",
         InventorySlot.Pouch);
-
 
     public static MagicItemData GobletOfVitality => new(
         "Goblet of Vitality",
@@ -1580,7 +1579,6 @@ public static class DungeonRoomTreasureCardsLibrary
         InventorySlot.None
     );
 
-
     public static MagicItemData AmuletOfFury => new(
         "Amulet of Fury",
         "At the heart of this crystal amulet magical fire rages.",
@@ -1609,7 +1607,7 @@ public static class DungeonRoomTreasureCardsLibrary
         InventorySlot.Neck
     );
 
-    public static MagicItemData BagOfGold1D6x25 => new(
+    public static MagicItemData BagOfGold => new(
         "Bag of Gold (1d6x25)",
         "Opening the bag, he finds it contains a number of gold pieces.",
         "The leather bag contains 1D6x25 gold.",
