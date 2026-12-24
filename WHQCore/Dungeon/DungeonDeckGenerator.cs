@@ -65,26 +65,12 @@ public class DungeonDeckGenerator
                 .OrderBy(_ => _random.Next())
                 .ToList();
 
-        var firstSix =
-            shuffledPool
-                .Take(6)
-                .ToList();
+        var finalDeck = shuffledPool
+            .Take(12)
+            .ToList();
 
-        firstSix.Add(chosenObjective);
-
-        var objectiveSection =
-            firstSix
-                .OrderBy(_ => _random.Next())
-                .ToList();
-
-        var finalDeck = new List<DungeonCard>();
-
-        finalDeck.AddRange(
-            shuffledPool
-                .Skip(6)
-                .Take(6));
-
-        finalDeck.AddRange(objectiveSection);
+        var objectiveIndex = _random.Next(7, finalDeck.Count + 1);
+        finalDeck.Insert(objectiveIndex, chosenObjective);
 
         var eventGenerator =
             new CardEventGenerator();
