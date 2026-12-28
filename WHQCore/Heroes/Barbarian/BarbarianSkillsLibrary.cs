@@ -88,7 +88,7 @@ public static class BarbarianSkillsLibrary
         "Sixth Sense",
         "Sense the imminent danger when a new board section is being placed",
         "You sniff the air and listen intently for the telltale signs of the monsters that wait to ambush you in the next room.",
-        "When a new board section is placed, roll a D6. On a 5 or a 6, turn over the next event card (and roll ofr any relevant monster tables etc.) to see what is in that room.",
+        "When a new board section is placed, roll a D6. On a 5 or a 6, turn over the next event card (and roll off any relevant monster tables etc.) to see what is in that room.",
         categories: ["Exploration", "Buff"],
         value: "9",
         imagePath: "images/skills/SixthSense.png"

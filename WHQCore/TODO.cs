@@ -20,7 +20,7 @@
         // DONE: Overhaul Dungeon Creation, using a Map instead of Words.
         // DONE: Add Spells Library
 
-        // WONT DO: Party Creation // Not needed for purpose of app. It's not meant to replace.
+        // WONT DO: Party Creation // Not needed for purpose of app. It's not meant to replace the original.
 
 
     }
