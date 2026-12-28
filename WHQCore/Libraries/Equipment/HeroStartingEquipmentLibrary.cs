@@ -127,7 +127,7 @@ public static class HeroStartingEquipmentLibrary
         imagePath: "images/equipment/healingPotion.png",
         inventorySlot: InventorySlot.Pouch);
 
-    public static EquipmentData Rope => new(
+    public static EquipmentData StartingRope => new(
         "Rope",
         "Use to escape pit; after each use roll 1D6, on 1 or 2 the rope breaks and is discarded.",
         [HeroCode.All],

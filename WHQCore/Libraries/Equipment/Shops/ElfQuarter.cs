@@ -39,7 +39,7 @@ public static class ElfQuarter
         [HeroCode.E], [Trader.ElfQuarter], [RuleUsage.DiscardAfterBreakage],
         1000, 0, 8, "", InventorySlot.Head, new Dictionary<string, int> { ["Toughness"] = 1 });
 
-    public static EquipmentData Rope => new(
+    public static EquipmentData ElfRope => new(
         "Elf Rope",
         "An Elf rope is of exquisite construction, and after use only breaks on a roll of 1. Only an Elf may use an Elf rope.",
         [HeroCode.E], [Trader.ElfQuarter], [RuleUsage.DiscardAfterBreakage],
@@ -80,7 +80,7 @@ public static class ElfQuarter
         3000, 0, 10, "", InventorySlot.Torso);
 
     public static IReadOnlyList<EquipmentData> All =>
-        [Arrows, Boots, Bow, Cloak, Helm, Rope, Shield, Waybread, HealingHerbs, Armour];
+        [Arrows, Boots, Bow, Cloak, Helm, ElfRope, Shield, Waybread, HealingHerbs, Armour];
 
     public static ShopModel Shop => new()
     {
